@@ -4,39 +4,56 @@ A collection of agent skills by [Angelo Laus](https://gelolaus.com). Each skill 
 
 ## Skills
 
-| Skill | What it does |
-| ----- | ------------ |
-| [conventional-commits](skills/conventional-commits/SKILL.md) | Writes commit messages in Angelo's Conventional Commits style: `type(scope): lowercase imperative subject` with a terse bullet body. Outputs the message only and never runs `git commit`. |
-| [ai-brain](skills/ai-brain/SKILL.md) | Lets any AI agent, solo or on a team, read from and log to a shared Notion "AI Brain" database so context survives switching agents. Creates the brain with the START HERE protocol if none exists. |
+| Skill | What it does | Command |
+| ----- | ------------ | ------- |
+| [conventional-commits](skills/conventional-commits/SKILL.md) | Writes commit messages in Angelo's Conventional Commits style: `type(scope): lowercase imperative subject` with a terse bullet body. Outputs the message only and never runs `git commit`. | `npx skills add gelolaus/SKILLS@conventional-commits` |
+| [ai-brain](skills/ai-brain/SKILL.md) | Lets any AI agent, solo or on a team, read from and log to a shared Notion "AI Brain" database so context survives switching agents. Creates the brain with the START HERE protocol if none exists. | `npx skills add gelolaus/SKILLS@ai-brain` |
 
 ## Install
 
-Install a skill with the skills CLI:
+Each command in the table installs one skill into the current project with the [skills CLI](https://www.npmjs.com/package/skills). Add `-g` to install it globally (user-level) so it works in every project:
 
 ```bash
-npx skills add gelolaus/SKILLS@conventional-commits
+npx skills add gelolaus/SKILLS@ai-brain -g
 ```
 
-Add `-g` to install it for all your projects instead of only the current one.
+### Install every skill
+
+Install all skills in this repo at once, globally:
+
+```bash
+npx skills add gelolaus/SKILLS --skill '*' -g
+```
+
+`--all` does the same for every supported agent and skips the prompts (`npx skills add gelolaus/SKILLS --all -g`). To see what's in the repo without installing anything, run `npx skills add gelolaus/SKILLS --list`.
 
 ### Manual install
 
-Clone the repo and copy the skill folder you want into your skills directory (`~/.claude/skills/` for Claude Code, or `.claude/skills/` inside a single project):
+Clone the repo and copy the skill folder you want into your skills directory (`~/.claude/skills/` for Claude Code, or `.claude/skills/` inside a single project). Replace `<skill>` with a name from the table:
 
 ```bash
 git clone https://github.com/gelolaus/SKILLS
-cp -r SKILLS/skills/conventional-commits ~/.claude/skills/
+cp -r SKILLS/skills/<skill> ~/.claude/skills/
+```
+
+To copy every skill at once:
+
+```bash
+cp -r SKILLS/skills/* ~/.claude/skills/
 ```
 
 On Windows PowerShell:
 
 ```powershell
-Copy-Item -Recurse SKILLS\skills\conventional-commits $HOME\.claude\skills\
+# one skill
+Copy-Item -Recurse SKILLS\skills\<skill> $HOME\.claude\skills\
+# every skill
+Copy-Item -Recurse SKILLS\skills\* $HOME\.claude\skills\
 ```
 
 ## Adding a skill
 
-Create `skills/<skill-name>/SKILL.md` with `name` and `description` frontmatter, then add a row to the table above.
+Create `skills/<skill-name>/SKILL.md` with `name` and `description` frontmatter, then add a row to the table above with its `npx skills add gelolaus/SKILLS@<skill-name>` command.
 
 ## License
 
