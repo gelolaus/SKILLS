@@ -49,7 +49,7 @@ Follow sections 6 to 10 and 12 of the START HERE entry exactly. The rules people
 
 ## 5. Agent and Human
 
-Set `Agent` to the select option that exactly identifies you, in the format `<product> (<bot name or exact model id>) in <surface>`, for example `Claude Code (<your model id>) in terminal`. If your option does not exist, add it yourself in exactly that format. Never reuse another agent's option and never use a vague value like `AI` or `assistant`.
+Set `Agent` to the select option that exactly identifies you, in the format `<product> (<bot name or exact model id>) in <surface>`, for example `Claude Code (<your model id>) in terminal`. If your option does not exist, add it yourself in exactly that format. Some Notion tools reject a new select value on a page write instead of creating the option; then add it with a schema update on the Agent property that lists every existing option with its color plus yours, because a select update can drop any option it leaves out. Never reuse another agent's option and never use a vague value like `AI` or `assistant`.
 
 Set `Human` to the person you work for.
 
