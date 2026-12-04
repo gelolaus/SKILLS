@@ -132,13 +132,14 @@ const draw = async (s, parent) => {
   const abs = ['x', 'y', 'bx', 'by'].some(k => s[k] !== undefined);
   if (abs && auto) n.layoutPositioning = 'ABSOLUTE';
   if ((auto && !abs) || s.d) { const fit = s.d || s.t === 't' ? 'HUG' : 'FIXED'; n.layoutSizingHorizontal = s.fw ? 'FILL' : s.w ? 'FIXED' : fit; n.layoutSizingVertical = s.fh ? 'FILL' : s.h ? 'FIXED' : fit; }
-  if (s.maxH) n.maxHeight = s.maxH;
+  if (s.maxH) n.maxHeight = s.maxH; if (s.maxW) n.maxWidth = s.maxW; if (s.op) n.opacity = s.op;
   if (s.t === 'i') {
     const i = icons[s.s].createInstance(), a = -(s.rot || 0) * Math.PI / 180, c = Math.cos(a), d = Math.sin(a); n.appendChild(i); i.name = 'art'; i.rescale(s.w * (s.k || 1) / Math.max(i.width, i.height));
     i.relativeTransform = [[c, d, s.w / 2 - c * i.width / 2 - d * i.height / 2], [-d, c, s.h / 2 + d * i.width / 2 - c * i.height / 2]];
   }
   for (const k of s.c || []) await draw(k, n);
   if (abs) { n.x = s.bx === undefined ? s.x : parent.width - n.width - s.bx; n.y = s.by === undefined ? s.y : parent.height - n.height - s.by; n.constraints = { horizontal: s.bx === undefined ? 'MIN' : 'MAX', vertical: s.by === undefined ? 'MIN' : 'MAX' }; }
+  if (s.rot && s.t === 'f') { const a = s.rot * Math.PI / 180, c = Math.cos(a), d = Math.sin(a), w = n.width / 2, h = n.height / 2; n.relativeTransform = [[c, -d, n.x + w - c * w + d * h], [d, c, n.y + h - d * w - c * h]]; }
   return n;
 };
 const names = Object.keys(spec.layouts), made = new Set(page.children.map(n => n.name));

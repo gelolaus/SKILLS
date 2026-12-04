@@ -20,13 +20,13 @@ const draw = (s, dir) => {
   if (!s.w && !s.fw && dir === 'v' && !abs) set('align-self', s.al === 'c' ? 'center' : undefined);
   if (s.fw) { if (dir === 'h') set('flex', '1 1 0'); else set('align-self', 'stretch'); set('min-width', 0); } else set('flex-shrink', 0);
   if (s.fh) { if (dir === 'v') set('flex', '1 1 0'); else set('align-self', 'stretch'); set('min-height', 0); }
-  if (s.maxH) set('max-height', s.maxH + 'px');
+  if (s.maxH) set('max-height', s.maxH + 'px'); set('opacity', s.op); if (s.rot && s.t === 'f') set('transform', `rotate(${s.rot}deg)`);
   set('background', paint(s)); if (s.r) set('border-radius', px(s.r));
   if (s.l) set('border', `${s.lw || 1}px solid ${COLORS[s.l]}`); if (s.lt) set('border-top', `1.5px solid ${COLORS.line}`);
   if (s.fx) set('box-shadow', FX[s.fx]); if (s.clip) set('overflow', 'hidden');
   if (s.t === 't') {
     set('font', `${s.b ? 600 : 400} ${s.z}px/${(s.lh || 130) / 100} ${s.ff === 'serif' ? 'Literata,Georgia,serif' : 'Inter,sans-serif'}`);
-    set('letter-spacing', (s.ls || 0) / 100 + 'em'); set('color', COLORS[s.q || 'ink']); set('text-align', s.al === 'c' ? 'center' : undefined); if (s.z > 80) set('text-wrap', 'balance'); if (!s.fw && !s.w) set('white-space', 'nowrap');
+    set('letter-spacing', (s.ls || 0) / 100 + 'em'); set('color', COLORS[s.q || 'ink']); set('text-align', s.al === 'c' ? 'center' : undefined); if (s.z > 80) set('text-wrap', 'balance'); if (s.maxW) set('max-width', s.maxW + 'px'); else if (!s.fw && !s.w) set('white-space', 'nowrap');
     return `<div style="${c.join(';')}">${s.s}</div>`;
   }
   if (s.t === 'i') return `<div style="${c.join(';')};display:flex;align-items:center;justify-content:center"><div style="width:${(s.k || 1) * 100}%;height:${(s.k || 1) * 100}%;transform:rotate(${s.rot || 0}deg)">${icon(s.s)}</div></div>`;
