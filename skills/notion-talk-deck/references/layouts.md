@@ -282,3 +282,11 @@ Winners, or a top three. Colors you can change: `fill`.
 ```js
 { layout: 'podium', headline: 'The vegetable awards', sub: 'Voted by people who ate them', places: [{ icon: 'chili-pepper', text: 'Chili', rank: '2', note: '31 votes' }, { icon: 'apple', text: 'Apple', rank: '1', note: '54 votes' }] }
 ```
+
+### week
+
+A week, a schedule or a program. Colors you can change: `fill`.
+
+```js
+{ layout: 'week', headline: 'A normal week on the roof', tab: 'Calendar', days: [{ label: 'Mon', date: '9', events: [{ text: 'Water', time: '8:00' }, { text: 'Weeds', time: '9:00' }] }, { label: 'Tue', date: '10', events: [{ text: 'Compost', time: '17:00' }, { text: 'Pizza night', time: '19:00' }] }] }
+```

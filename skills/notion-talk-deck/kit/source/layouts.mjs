@@ -288,4 +288,10 @@ L.podium = { use: 'Winners, or a top three', is: bold('podium', { bg: 'card', p:
     col('place', 8, { w: 520, a: 'c' }, sticker('#icon', i, 270, r), T('#text', s, 50, { b: 1, ls: -3, fw: 1, m: 1, ...mid }),
       F('#fill:paint', { d: 'h', fw: 1, h, r: [28, 28, 0, 0], bg: c, a: 'c', j: 'c', g: 26 }, T('#rank', n, 124, { b: 1, ls: -5, lh: 100 }), T('#note', v, 34, { b: 1, ls: -1 })))))) };
 
+L.week = { use: 'A week, a schedule or a program', is: slide('week', { p: [84, 90, 0, 90], g: 44, a: 'c' },
+  heading({ a: 'c' }, H('A normal week on the roof', 112, mid)),
+  stage('sky', { w: 1740, p: [48, 48, 0, 48] }, win('Calendar', {}, row('#days', 0, { fw: 1, fh: 1, a: 's', p: [16, 14, 0, 14] }, [['Mon', '9', [['Water', '8:00', 'blue'], ['Weeds', '9:00', 'green']]], ['Tue', '10', [['Compost', '17:00', 'orange'], ['Pizza night', '19:00', 'pink']]], ['Wed', '11', [['Water', '8:00', 'blue'], ['Fix the hose, again', '12:00', 'purple']]], ['Thu', '12', [['Seeds arrive', '12:00', 'green']]], ['Fri', '13', [['Water', '8:00', 'blue'], ['Set up tables', '18:00', 'purple']]], ['Sat', '14', [['Planting day', '10:00', 'yellow'], ['Lunch', '13:00', 'red'], ['Nap', '14:00', 'gray']]]].map(([a, b, e]) =>
+    col('day', 20, { fw: 1, fh: 1, p: [18, 8] }, row('Date', 12, { fw: 1, j: 'c' }, T('#label', a, 30, { q: 'mute' }), T('#date', b, 42, { b: 1, ls: -1 })),
+      col('#events', 14, { fw: 1 }, e.map(([t, n, c]) => F('event', { d: 'v', fw: 1 }, F('#fill:paint', { d: 'v', fw: 1, bg: 'tag/' + c, r: 16, p: [28, 22, 44, 22], g: 8 }, T('#text', t, 34, { b: 1, ls: -1.5, lh: 112, fw: 1, m: 2 }), T('#time', n, 25, { q: 'soft', fw: 1, m: 1 }))))))))))) };
+
 export const LAYOUTS = L;
