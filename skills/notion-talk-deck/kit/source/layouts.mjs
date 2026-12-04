@@ -310,4 +310,9 @@ L.team = { use: 'Up to eight people', is: slide('team', { p: [80, 120, 0, 120], 
   F('#people', { d: 'h', wrap: 1, w: 1680, g: 40, j: 'c' }, [['Sam', 'Started it', 'user', 'yellow'], ['Priya', 'Runs Saturdays', 'cat', 'pink'], ['Leo', 'Fixes the hose', 'robot', 'blue'], ['Ana', 'Knows every bug', 'duck', 'green'], ['Kai', 'Cooks', 'coffee', 'orange'], ['Noor', 'Takes the photos', 'camera', 'purple'], ['Jo', 'Finds the money', 'money-bag', 'teal'], ['Biscuit', 'Guards the gate', 'dog', 'red']].map(([a, b, i, c], k) =>
     col('person', 4, { w: 390, a: 'c' }, disc('#icon', i, 256, c, k % 2 ? 5 : -5, { k: .76 }), R('Gap', { w: 1, h: 10 }), T('#text', a, 38, { b: 1, ls: -2, fw: 1, m: 1, ...mid }), T('#note', b, 27, { q: 'soft', fw: 1, m: 1, ...mid })))) ) };
 
+L.notes = { use: 'Ideas, feedback or rules on sticky notes', is: bold('notes', { bg: 'card', d: 'h', a: 'c', p: [0, 0, 0, 130] },
+  heading({ w: 560, fw: 0, g: 32 }, H('What people told us', 112, { m: 5 }), SUB('Sunday, after lunch', { m: 3 })),
+  F('#notes', { x: 0, y: 0, w: 1920, h: 1080 }, [['More shade, please', 'Ana', 'yellow', 770, 105, -4], ['The soup was perfect', 'Leo', 'pink', 1140, 85, 3], ['Start at 11, not 10', 'Kai', 'blue', 1505, 115, -2], ['Can dogs come?', 'Biscuit', 'green', 750, 545, 3], ['I met my neighbor', 'Noor', 'orange', 1125, 570, -3], ['Louder music', 'Jo', 'purple', 1500, 540, 4]].map(([s, a, c, x, y, rot]) =>
+    F('note', { x, y, w: 340, h: 370, rot }, F('#fill:paint', { x: 0, y: 0, d: 'v', w: 340, h: 370, r: [6, 6, 60, 6], bg: c, p: [36, 34], j: 'b', fx: 'float' }, T('#text', s, 48, { b: 1, ls: -3, lh: 108, fw: 1, m: 5 }), T('#name', a, 26, { fw: 1, m: 1 })))))) };
+
 export const LAYOUTS = L;

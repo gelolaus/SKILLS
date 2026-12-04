@@ -314,3 +314,11 @@ Up to eight people.
 ```js
 { layout: 'team', headline: 'The people who water things', people: [{ icon: 'user', text: 'Sam', note: 'Started it' }, { icon: 'cat', text: 'Priya', note: 'Runs Saturdays' }] }
 ```
+
+### notes
+
+Ideas, feedback or rules on sticky notes. Colors you can change: `fill`.
+
+```js
+{ layout: 'notes', headline: 'What people told us', sub: 'Sunday, after lunch', notes: [{ text: 'More shade, please', name: 'Ana' }, { text: 'The soup was perfect', name: 'Leo' }] }
+```
