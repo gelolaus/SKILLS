@@ -15,7 +15,7 @@ for (const [k, h] of Object.entries(spec.colors)) {
   V[k] = all.find(v => v.name === 'deck/' + k);
   if (!V[k]) { V[k] = figma.variables.createVariable('deck/' + k, set, 'COLOR'); V[k].setValueForMode(set.modes[0].modeId, { ...C(rgb(h)), a: h[7] ? parseInt(h.slice(7), 16) / 255 : 1 }); }
 }
-const solid = k => [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: C([0, 0, 0]) }, 'color', V[k])];
+const solid = k => [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: C(rgb(spec.colors[k])) }, 'color', V[k])];
 
 const frame = (n, y) => page.children.find(f => f.name === n) || (() => { const f = figma.createFrame(); f.name = n; f.y = y; f.fills = []; f.layoutMode = 'HORIZONTAL'; f.layoutWrap = 'WRAP'; f.itemSpacing = f.counterAxisSpacing = 24; f.resize(3960, 100); f.counterAxisSizingMode = 'AUTO'; return f; })();
 
