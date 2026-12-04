@@ -57,3 +57,24 @@
 .search__input::before { content: "\2315"; margin-right: 18px; color: var(--label); }
 .search__row { padding: 20px 32px; color: var(--text-2); display: flex; justify-content: space-between; }
 .search__row b { color: var(--text); font-weight: 500; }
+
+/* Lesson slides: illustration discs bleeding off opposite corners */
+.disc { width: 560px; height: 560px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 200px; color: rgba(0, 0, 0, 0.18); }
+.disc--yellow { background: var(--disc-yellow); }
+.disc--green { background: var(--disc-green); }
+.disc--pink { background: var(--disc-pink); }
+.disc--blue { background: var(--disc-blue); }
+.disc--orange { background: var(--disc-orange); }
+.disc--teal { background: var(--disc-teal); }
+.lesson-body { font-family: var(--serif); font-size: 30px; line-height: 1.55; color: var(--text); text-align: center; }
+
+/* Photo grid tiles */
+.tile { border-radius: 20px; overflow: hidden; background: var(--card); }
+.tile__img { width: 100%; background: #e9e7e3 center / cover no-repeat; }
+.tile__title { font-size: 28px; font-weight: 600; color: var(--ink); margin-top: 20px; letter-spacing: -0.01em; }
+.tile__cap { font-size: 22px; color: var(--text-2); margin-top: 6px; }
+
+/* Big numbers */
+.stat { padding: 48px 56px; display: flex; flex-direction: column; justify-content: space-between; }
+.stat__num { font-weight: 600; letter-spacing: -0.05em; color: var(--ink); line-height: 1; }
+.stat__label { font-size: 30px; color: var(--text-2); }
