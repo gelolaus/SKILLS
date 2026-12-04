@@ -9,13 +9,13 @@ Skill by Angelo Laus (gelolaus.com).
 
 You write the story as plain data. Scripts in `kit/` draw it in the user's Figma file as finished, editable slides: white 1920x1080 canvas, big black headlines, Notion-style windows, painted backgrounds, hand-drawn icons and working QR codes. Never draw slides from scratch. The kit already has the spacing right.
 
-Works in any AI agent with the Figma MCP. Follow the steps in order.
+Works in any AI agent with the Figma MCP. Follow the steps in order. File paths start at this skill's folder.
 
 ## 1. Check Figma
 
 You need a Figma tool called `use_figma`. If you don't have it, read `references/setup.md`, help the user connect it, and stop until it works. Never switch to HTML, PowerPoint or images instead.
 
-Before the first call, load Figma's own guide if your agent has one (a skill or resource named `figma-use`). If there is a `create_session` tool, call it once and reuse its id.
+Before the first call, load Figma's own guide if your agent has one (a skill or resource named `figma-use`).
 
 ## 2. Pick the file
 
@@ -29,6 +29,8 @@ Ask this in one message, together with anything missing from step 3:
 
 Skip the question if the user already sent a link or said no. The installer checks the file by itself and tells you whether it found the toolkit.
 
+Once you know the file, call `create_session` if your agent has it, and reuse its id in every Figma call.
+
 ## 3. Plan the story
 
 Read `references/story.md`. Then send the plan in chat: one line per slide with its number, headline and layout from `references/layouts.md`. Build after the user says yes. If nobody can answer, build your plan and list your assumptions in the report.
@@ -37,7 +39,7 @@ Read `references/story.md`. Then send the plan in chat: one line per slide with 
 
 ## 4. Install the kit (once per file)
 
-1. Get `kit/deck-kit.svg` into the file. Call `upload_assets` with `count: 1`, then send the file to the URL it returns:
+1. Get `kit/deck-kit.svg` into the file. Call `upload_assets` with `count: 1`, then send the file to the URL it returns. Use the full path if your shell is in another folder:
    ```bash
    curl -F "file=@kit/deck-kit.svg;type=image/svg+xml" "<submitUrl>"
    ```
