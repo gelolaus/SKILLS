@@ -114,5 +114,53 @@ for (const d of SLIDES) {
   slide.name = '00 ' + label; slide.y = 0; made.push(slide);
   order.forEach((s, k) => { s.x = k * 2040; s.name = String(k + 1).padStart(2, '0') + s.name.slice(2); });
 }
+// Theme: one color for the whole deck. Bright colors become three shades of it, and painted backgrounds the gradient closest to it.
+// THEME is a color name or a hex code. The file remembers it, so later slides follow. 'none' brings the original colors back.
+const NS = 'notion_talk_deck', BRIGHT = ['yellow', 'green', 'pink', 'blue', 'orange', 'red', 'purple', 'teal'];
+const GLOW = { yellow: 'ember', orange: 'ember', red: 'ember', pink: 'dusk', purple: 'violet', blue: 'sky', teal: 'teal', green: 'mint' };
+const want = THEME ? (THEME === 'none' ? '' : String(THEME).trim()) : figma.root.getSharedPluginData(NS, 'theme');
+let theme;
+if (want) {
+  const rgb = k => { const { r, g, b } = Object.values(V[k].valuesByMode)[0]; return [r, g, b]; }, mix = (a, t) => a.map(x => x + (1 - x) * t);
+  const hue = ([r, g, b]) => { const M = Math.max(r, g, b), d = M - Math.min(r, g, b); return !d ? 0 : M === r ? (g - b) / d % 6 * 60 : M === g ? ((b - r) / d + 2) * 60 : ((r - g) / d + 4) * 60; };
+  const lum = c => c.map(x => x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4).reduce((s, x, i) => s + x * [.2126, .7152, .0722][i], 0);
+  const hex = /^#?[0-9a-f]{6}$/i.test(want) && want.replace('#', '');
+  let base = BRIGHT.includes(want) ? rgb(want) : hex ? [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16) / 255) : null;
+  if (!base) { label = 'theme'; warn(`"${want}" is not a color. Use ${BRIGHT.join(', ')} or a hex code like #2f80ed.`); }
+  else {
+    // Black text stays readable: lighten a dark color until it reaches 4.5:1.
+    let light = 0; while (lum(base) < .18 && light < 20) { base = mix(base, .1); light++; }
+    if (light) { label = 'theme'; warn(`"${want}" is too dark for black text, so it was lightened.`); }
+    const near = BRIGHT.map(k => [k, Math.abs((hue(rgb(k)) - hue(base) + 540) % 360 - 180)]).sort((a, b) => a[1] - b[1])[0][0];
+    const set = await figma.variables.getVariableCollectionByIdAsync(V.yellow.variableCollectionId);
+    [base, mix(base, .45), mix(base, .72)].forEach((c, i) => {
+      const k = 'theme/' + (i + 1); if (!V[k]) { V[k] = figma.variables.createVariable('deck/' + k, set, 'COLOR'); V[k].scopes = ['FRAME_FILL', 'SHAPE_FILL']; }
+      V[k].setValueForMode(set.modes[0].modeId, { r: c[0], g: c[1], b: c[2], a: 1 });
+    });
+    theme = { glow: GLOW[near] };
+  }
+}
+if (THEME && (theme || !want)) figma.root.setSharedPluginData(NS, 'theme', want);
+if (theme || (THEME === 'none')) {
+  const varName = Object.fromEntries(Object.entries(V).map(([k, v]) => [v.id, k])), styleName = Object.fromEntries(Object.entries(S).map(([k, id]) => [id, k]));
+  // On each slide, the first bright color gets the first shade, the second the next one, so neighbors stay apart.
+  for (const s of THEME ? slides() : made.filter(s => !s.removed)) {
+    const seen = [];
+    for (const n of [s, ...s.findAllWithCriteria({ types: ['FRAME', 'RECTANGLE', 'ELLIPSE'] })]) {
+      // Each layer remembers its own color, so a new theme or 'none' starts from the original.
+      let was = n.getSharedPluginData(NS, 'color');
+      if (!was) {
+        const f = Array.isArray(n.fills) && n.fills.length === 1 && n.fills[0], k = f && f.boundVariables && f.boundVariables.color && varName[f.boundVariables.color.id], g = typeof n.fillStyleId === 'string' && styleName[n.fillStyleId];
+        was = BRIGHT.includes(k) ? 'color:' + k : g && g !== 'strip' ? 'style:' + g : ''; if (!was) continue;
+        n.setSharedPluginData(NS, 'color', was);
+      }
+      const [kind, k] = was.split(':');
+      if (kind === 'color' && !seen.includes(k)) seen.push(k);
+      if (!theme) { await paint(n, k); n.setSharedPluginData(NS, 'color', ''); }
+      else await paint(n, kind === 'color' ? 'theme/' + (seen.indexOf(k) % 3 + 1) : theme.glow);
+    }
+  }
+}
+
 const all = slides(); if (all[0]) deck.flowStartingPoints = [{ nodeId: all[0].id, name: 'Deck' }];
-return { made: made.filter(s => !s.removed).map(s => ({ id: s.id, name: s.name })), uploads, warnings, total: all.length };
+return { made: made.filter(s => !s.removed).map(s => ({ id: s.id, name: s.name })), uploads, warnings, total: all.length, ...(theme && { theme: want }) };

@@ -1,9 +1,11 @@
 // Run in Figma (use_figma) after install.js. Turns the data in SLIDES into finished slides on the "Deck" page.
 // {layout, ...slots} adds a slide at the end, at: 3 inserts it as slide 3, replace: 3 rebuilds slide 3.
 const SLIDES = [];
+// One color for the whole deck: a name such as 'blue', or a hex code. Empty keeps the file's theme, 'none' removes it.
+const THEME = '';
 
 // The builder is stored in the file by install.js. It runs only if it matches this skill's copy exactly.
-const ENGINE = 'bee6fc48d75d6b2f9009d651f0bd8ac4caa2a2e2a3de151439fee3bfcdf14401';
+const ENGINE = 'aad41eff08149817866d542c3e8df711903cc40c76459db69f561c2083472484';
 // SHA-256, so a changed builder in the file never runs.
 const sha256 = s => {
   const b = [...unescape(encodeURIComponent(s))].map(c => c.charCodeAt(0)), L = b.length * 8, K = [], frac = x => (x - Math.floor(x)) * 2 ** 32 | 0, r = (x, k) => x >>> k | x << 32 - k;
@@ -18,6 +20,6 @@ const sha256 = s => {
   return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
 };
 const code = figma.root.getSharedPluginData('notion_talk_deck', 'engine');
-if (!code) return { engine: 'missing', fix: 'Run kit/build-full.js with the same SLIDES. It stores the builder, so the next calls can use this short script again.' };
-if (sha256(code) !== ENGINE) return { engine: 'different', fix: 'The builder in this file comes from another version of the skill, or someone changed it. Run kit/build-full.js with the same SLIDES. It replaces it.' };
-return await (0, eval)('(' + code + ')')(SLIDES);
+if (!code) return { engine: 'missing', fix: 'Run kit/build-full.js with the same SLIDES and THEME. It stores the builder, so the next calls can use this short script again.' };
+if (sha256(code) !== ENGINE) return { engine: 'different', fix: 'The builder in this file comes from another version of the skill, or someone changed it. Run kit/build-full.js with the same SLIDES and THEME. It replaces it.' };
+return await (0, eval)('(' + code + ')')(SLIDES, THEME);

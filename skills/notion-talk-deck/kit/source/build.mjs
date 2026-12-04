@@ -7,7 +7,7 @@ import { COLORS, GRADIENTS } from './tokens.mjs';
 import { LAYOUTS } from './layouts.mjs';
 
 for (const [group, names] of Object.entries(GROUPS)) for (const n of names) fs.writeFileSync(new URL(`../../icons/${group}/${n}.svg`, import.meta.url), svg(ICONS[n]));
-const ENGINE = `async (SLIDES) => {\n${fs.readFileSync(new URL('./engine.js', import.meta.url), 'utf8').replace(/^\/\/.*\n/, '')}}`;
+const ENGINE = `async (SLIDES, THEME) => {\n${fs.readFileSync(new URL('./engine.js', import.meta.url), 'utf8').replace(/^\/\/.*\n/, '')}}`;
 const spec = JSON.stringify({ engine: ENGINE, icons: ICONS, colors: COLORS, gradients: GRADIENTS, layouts: Object.fromEntries(Object.entries(LAYOUTS).map(([k, v]) => [k, v.is])) });
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const text = spec.match(/[^]{1,8000}/g).map((s, i) => `<text id="spec-${i}" xml:space="preserve" x="0" y="${10 + i * 10}" font-size="2" fill="#000">${esc(s)}</text>`);
@@ -89,6 +89,8 @@ What makes it fit in: one clear object, two to eight shapes, and one solid black
 // The slide builder. install.js stores it in the file, so build.js only has to send the slides.
 // build.js runs the stored copy only if its SHA-256 matches, so an edit in the file can't change what runs.
 const top = `const SLIDES = [];
+// One color for the whole deck: a name such as 'blue', or a hex code. Empty keeps the file's theme, 'none' removes it.
+const THEME = '';
 `, hash = createHash('sha256').update(ENGINE).digest('hex');
 const sha = fs.readFileSync(new URL('./sha256.js', import.meta.url), 'utf8');
 fs.writeFileSync(new URL('../build.js', import.meta.url), `// Run in Figma (use_figma) after install.js. Turns the data in SLIDES into finished slides on the "Deck" page.
@@ -97,9 +99,9 @@ ${top}
 // The builder is stored in the file by install.js. It runs only if it matches this skill's copy exactly.
 const ENGINE = '${hash}';
 ${sha}const code = figma.root.getSharedPluginData('notion_talk_deck', 'engine');
-if (!code) return { engine: 'missing', fix: 'Run kit/build-full.js with the same SLIDES. It stores the builder, so the next calls can use this short script again.' };
-if (sha256(code) !== ENGINE) return { engine: 'different', fix: 'The builder in this file comes from another version of the skill, or someone changed it. Run kit/build-full.js with the same SLIDES. It replaces it.' };
-return await (0, eval)('(' + code + ')')(SLIDES);
+if (!code) return { engine: 'missing', fix: 'Run kit/build-full.js with the same SLIDES and THEME. It stores the builder, so the next calls can use this short script again.' };
+if (sha256(code) !== ENGINE) return { engine: 'different', fix: 'The builder in this file comes from another version of the skill, or someone changed it. Run kit/build-full.js with the same SLIDES and THEME. It replaces it.' };
+return await (0, eval)('(' + code + ')')(SLIDES, THEME);
 `);
 fs.writeFileSync(new URL('../build-full.js', import.meta.url), `// Same as build.js, with the builder included. Use it when build.js answers engine: 'missing' or 'different'.
 // It stores the builder in the file, so build.js works again from the next call.
@@ -108,5 +110,5 @@ fs.writeFileSync(new URL('../build-full.js', import.meta.url), `// Same as build
 ${top}
 const code = ${JSON.stringify(ENGINE)};
 figma.root.setSharedPluginData('notion_talk_deck', 'engine', code);
-return await (0, eval)('(' + code + ')')(SLIDES);
+return await (0, eval)('(' + code + ')')(SLIDES, THEME);
 `);
