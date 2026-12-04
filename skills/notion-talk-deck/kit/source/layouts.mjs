@@ -260,4 +260,12 @@ L.bento = { use: 'Many facts at a glance', is: slide('bento', { d: 'h', p: 56, g
     row('Row', 26, { fw: 1, h: 420, a: 's' }, F('#color1:paint', { d: 'v', fw: 1, fh: 1, r: 44, bg: 'green', a: 'c', j: 'c', clip: 1 }, sticker('#art1', 'plant', 320, -8)), F('#color2:paint', { d: 'v', fw: 1, fh: 1, r: 44, bg: 'pink', a: 'c', j: 'c', clip: 1 }, sticker('#art2', 'cake', 320, 8))),
     col('#items', 10, { fw: 1, fh: 1, r: 44, bg: 'ink', p: [44, 52], j: 'c' }, [['home', 'One roof'], ['friends', '38 regulars'], ['calendar-day', 'Every Saturday'], ['money-bag', 'Zero debt']].map(([i, s]) => row('item', 26, { fw: 1, p: [11, 0] }, sticker('#icon', i, 72), T('#text', s, 42, { b: 1, ls: -2, ...white, fw: 1, m: 1 })))))) };
 
+L.messages = { use: 'Tell the story as a chat', is: slide('messages', { d: 'h', a: 'c', p: [0, 80, 0, 160], g: 80 },
+  heading({ g: 32 }, H('How it really started', 124, { m: 4 }), SUB('The actual group chat', { m: 3 })),
+  F('#fill:paint', { d: 'v', w: 1060, h: 920, r: 44, gs: 'dusk', p: [0, 60], j: 'c', clip: 1 },
+    col('#messages', 28, { fw: 1 }, [['friends', 'Tomatoes on the roof?'], ['', 'We have a roof?'], ['friends', 'Third floor. The door sticks.'], ['', 'I have a shovel and no plans.'], ['friends', 'Saturday, then.']].map(([i, s], k) => {
+      const say = row('Bubble', 0, { p: [26, 38], r: [42, 42, k % 2 ? 8 : 42, k % 2 ? 42 : 8], bg: k % 2 ? 'ink' : 'canvas', fx: 'card' }, T('#text', s, 42, { lh: 125, ls: -1.5, q: k % 2 ? 'canvas' : 'ink', maxW: 660 }));
+      return k % 2 ? row('message', 0, { fw: 1, j: 'e' }, say) : row('message', 20, { fw: 1, a: 'e' }, sticker('#icon', i, 100), say);
+    })))) };
+
 export const LAYOUTS = L;
