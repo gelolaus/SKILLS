@@ -95,7 +95,7 @@ function notionSide(sel){
  const rows=CFG.sidebar||[
   {h:'Private'},{icon:'doc',color:NGR,text:'Meeting notes'},{icon:'table',color:NGR,text:'Tasks'},
   {h:'Teamspaces'},{icon:'couch',color:'#37352f',text:CFG.teamspace},{icon:'pack',color:NG,text:'Projects',ind:1,fill:1},
-  {icon:'brain',color:NG,text:'Knowledge base',ind:1,fill:1,on:sel==='kb'},
+  {icon:'brain',color:NG,text:'Garden HQ',ind:1,fill:1,on:sel==='kb'},
   {h:'Shared'},{icon:'doc',color:NGR,text:'Onboarding guide'}];
  return `<div class="ns">
  <div class="ns-search">${NI(NP.search,'#91918e',15)}<span>Search or ask</span><kbd>⌘K</kbd></div>
@@ -104,7 +104,7 @@ function notionSide(sel){
  <div class="ns-foot">${NOTION(18)}<span style="font-weight:500">${CFG.workspace}</span><span style="color:#91918e">▾</span><span style="margin-left:auto;display:flex;gap:12px">${NI(NP.help,'#91918e',17)}${NI(NP.grid,'#91918e',17)}</span></div>
  </div>`;}
 function notionTabs(t1,ic1,t2){return `<div class="nt">${NI(NP.side,'#91918e',17)}<span style="flex:1"></span>
- <span class="nt-inbox">${NI(NP.inbox,'#91918e',17)}<b>66</b></span>${NI(NP.edit,'#91918e',17)}
+ <span class="nt-inbox">${NI(NP.inbox,'#91918e',17)}<b>2</b></span>${NI(NP.edit,'#91918e',17)}
  <span class="nt-sep"></span>${NI(NP.back,'#91918e',16)}${NI(NP.fwd,'#c3c2c0',16)}
  <span class="nt-tab on">${ic1}<span>${t1}</span></span><span class="nt-tab"><span>${t2}</span></span>${NI('M10 5v10M5 10h10','#91918e',15)}</div>`;}
 function notionCrumbs(html){return `<div class="nc">${html}<span class="r"><span style="color:#91918e">Edited just now</span><span style="display:flex;gap:6px;align-items:center">${NI(NP.people,'#37352f',16)}Share</span>${NI(NP.link,'#37352f',16)}${NI(NP.star,'#37352f',16)}${NI(NP.more,'#37352f',16)}</span></div>`;}

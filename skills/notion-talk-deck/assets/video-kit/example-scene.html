@@ -40,13 +40,13 @@
       <div class="n-main">
         <div id="ncrumbs"></div>
         <div class="n-page">
-          <div class="n-title">Knowledge base</div>
-          <div class="n-desc">Everything the team and its agents agreed on.</div>
+          <div class="n-title">Garden HQ</div>
+          <div class="n-desc">Everything the club needs, in one place.</div>
           <table class="n-tbl">
             <tr><th style="width:55%">Name</th><th>Type</th><th>Status</th></tr>
-            <tr><td class="nm">Launch checklist</td><td><span class="tag t-blue">Decision</span></td><td><span class="tag t-green">Current</span></td></tr>
-            <tr><td class="nm">Brand voice</td><td><span class="tag t-purple">Reference</span></td><td><span class="tag t-green">Current</span></td></tr>
-            <tr class="grow" id="newrow"><td class="nm">Pricing decision</td><td><span class="tag t-blue">Decision</span></td><td><span class="tag t-green">Current</span></td></tr>
+            <tr><td class="nm">Watering rota</td><td><span class="tag t-blue">Plan</span></td><td><span class="tag t-green">Current</span></td></tr>
+            <tr><td class="nm">Seed order</td><td><span class="tag t-purple">List</span></td><td><span class="tag t-green">Current</span></td></tr>
+            <tr class="grow" id="newrow"><td class="nm">Saturday plan</td><td><span class="tag t-blue">Plan</span></td><td><span class="tag t-green">Current</span></td></tr>
           </table>
         </div>
       </div>
@@ -54,14 +54,14 @@
   </div>
 
   <div id="end">
-    <h1><span>Your agents,</span><span>one shared brain.</span></h1>
-    <div class="pills"><div class="pill">${LOGO('assistant',38)}Assistant</div><div class="pill">${NOTION(38)}Notion</div></div>
+    <h1><span>Everyone knows</span><span>what happens Saturday.</span></h1>
+    <div class="pills"><div class="pill">${LOGO('assistant',38)}Assistant</div><div class="pill">${LOGO('garden',38)}Garden HQ</div></div>
   </div>
 </div>
 
 <script>
 // 1. Who and what this scene shows. Edit these.
-window.CFG={person:'Alex',workspace:"Alex's Notion",teamspace:'Studio',logos:[]};
+window.CFG={person:'Alex',workspace:'Garden club',teamspace:'Garden club',logos:[],sidebar:null};
 </script>
 <script src="lib.js"></script>
 <script>
@@ -69,12 +69,12 @@ window.CFG={person:'Alex',workspace:"Alex's Notion",teamspace:'Studio',logos:[]}
 document.body.innerHTML=document.body.innerHTML.replace(/\$\{([^}]+)\}/g,(m,e)=>{try{return eval(e)}catch(x){return m}});
 $('stage').insertAdjacentHTML('beforeend',CURSOR_SVG);
 $('nside').outerHTML=notionSide('kb');
-$('ntabs').outerHTML=notionTabs('Knowledge base','','Home');
-$('ncrumbs').outerHTML=notionCrumbs(NI(NP.brain,NG,16,true)+'<span>Knowledge base</span>');
+$('ntabs').outerHTML=notionTabs('Garden HQ','','Home');
+$('ncrumbs').outerHTML=notionCrumbs(NI(NP.brain,NG,16,true)+'<span>Garden HQ</span>');
 
 // 2. The script. Change the text and every beat re-times itself.
-const MSG="Save today's pricing decision to the team knowledge base.";
-const REP="Done. I saved the pricing decision, so every teammate's assistant can find it.";
+const MSG="Add the Saturday planting plan to Garden HQ.";
+const REP="Done. The plan is in Garden HQ, and everyone in the club can see it.";
 const mT=typer(MSG,3,.04);
 
 // 3. The timeline. Each beat is computed from the one before it.
@@ -89,7 +89,7 @@ function render(t){
  // chat
  $('ccomp').innerHTML=(t<T.type||t>=T.send)?'<span class="ph">Message the assistant</span>':typed(MSG,mT,t,T.type)+caret(t);
  $('cme').innerHTML=MSG;pop($('cme'),t,T.send);pop($('cbot'),t,T.tool);
- $('ctool').innerHTML=`${NOTION(18)}${t<T.done?'Saving to Knowledge base…':'Saved to Knowledge base'}<span style="color:${t<T.done?'#9a9894':'#2f9e5e'}">${t<T.done?SPIN(t):CHECK}</span>`;
+ $('ctool').innerHTML=`${LOGO('garden',18)}${t<T.done?'Saving to Garden HQ…':'Saved to Garden HQ'}<span style="color:${t<T.done?'#9a9894':'#2f9e5e'}">${t<T.done?SPIN(t):CHECK}</span>`;
  $('ctxt').innerHTML=stream(REP,t,T.rep,14);$('ctxt').style.display=t<T.rep?'none':'block';
  // notion: the new row grows in, then fades its highlight
  const g=at(t,T.nRow,T.nRow+.5,eoc);const nr=$('newrow');nr.style.setProperty('--g',g);nr.style.display=t<T.nRow?'none':'';
@@ -97,7 +97,7 @@ function render(t){
  nr.querySelectorAll('td').forEach(td=>td.style.background=`rgba(35,131,226,${(.12*hl).toFixed(3)})`);
  // camera: slow, intentional moves between full frame and the window being talked about
  const FULL=[0,0,1920,1080];
- camera(t,[[0,FULL],[1.1,FULL],[1.9,[100,170,1000,563]],[T.tool+.2,[100,170,1000,563]],[T.rep+.2,[100,150,1000,563]],[T.repEnd+.2,[100,150,1000,563]],[T.nClick-.1,FULL],
+ camera(t,[[0,FULL],[1.1,FULL],[1.9,[70,322,1000,563]],[T.send+.1,[70,322,1000,563]],[T.tool+.5,[70,140,1000,563]],[T.repEnd+.2,[70,140,1000,563]],[T.nClick-.1,FULL],
   [T.nClick+.4,FULL],[T.nRow-.2,[900,250,1000,563]],[T.nOut,[900,250,1000,563]],[T.nOut+.9,FULL]]);
  // cursor: only click what the story needs
  cursor(t,[[0,[1500,820]],[1.0,[1500,820]],[1.7,[560,800]],[T.send-.4,[566,804]],[T.send+.6,[900,520]],[T.repEnd,[900,520]],[T.nClick-.15,[1500,300]],[T.nClick+.4,[1500,300]],[T.nRow+.3,[1700,860]]],
