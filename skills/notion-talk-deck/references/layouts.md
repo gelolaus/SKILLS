@@ -362,3 +362,11 @@ One photo that fills the slide. Without a photo, a sticker shows instead. Colors
 ```js
 { layout: 'hero', icon: 'plant', photo: 'upload', headline: 'This used to be a parking lot', sub: 'Third floor, behind the sticky door' }
 ```
+
+### recap
+
+Two to four things to remember. Colors you can change: `fill`.
+
+```js
+{ layout: 'recap', points: [{ icon: 'plant', number: '1', text: 'Start small', note: 'One bed. Two people.' }, { icon: 'pizza', number: '2', text: 'Feed people', note: 'They come back for lunch.' }] }
+```

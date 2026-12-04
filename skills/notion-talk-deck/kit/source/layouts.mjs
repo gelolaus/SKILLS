@@ -342,4 +342,9 @@ L.hero = { use: 'One photo that fills the slide. Without a photo, a sticker show
   sticker('#icon', 'plant', 1000, 8, { x: 940, y: -20 }), R('#photo:photo', { x: 0, y: 0, w: 1920, h: 1080 }),
   col('Card', 18, { w: 1000, r: 44, bg: 'canvas', p: [48, 56], fx: 'win' }, H('This used to be a parking lot', 92, { m: 2 }), SUB('Third floor, behind the sticky door', { m: 2 }))) };
 
+L.recap = { use: 'Two to four things to remember', is: F('recap', { d: 'v', w: 1920, h: 1080, bg: 'canvas', clip: 1 },
+  row('#points', 0, { w: 1920, h: 1080, a: 's' }, [['Start small', 'One bed. Two people.', 'plant', 'yellow'], ['Feed people', 'They come back for lunch.', 'pizza', 'pink'], ['Write it down', 'So nobody asks you twice.', 'notepad', 'blue']].map(([a, b, i, c], k) =>
+    F('point', { d: 'v', fw: 1, fh: 1 }, F('#fill:paint', { d: 'v', fw: 1, fh: 1, bg: c, p: [64, 56], g: 18, clip: 1 },
+      sticker('#icon', i, 520, k % 2 ? 8 : -8, { x: 60, by: -60 }), T('#number', String(k + 1), 130, { b: 1, ls: -5, lh: 100 }), T('#text', a, 84, { b: 1, ls: -4.5, lh: 102, fw: 1, m: 3 }), T('#note', b, 34, { lh: 135, fw: 1, m: 3 })))))) };
+
 export const LAYOUTS = L;
