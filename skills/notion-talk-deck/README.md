@@ -27,6 +27,11 @@ Then ask for a deck.
 - "Turn these notes into a pitch deck with one chart and a QR code to our site."
 - "Add a slide about our sponsors after slide 6."
 - "Write speaker notes for this deck. I have 20 minutes."
+- "Make the whole deck blue." or "Use our brand color, #2f80ed."
+
+## One color, if you want
+
+By default, decks mix yellow, green, pink and blue like Notion's own. Ask for one color, by name or as a hex code, and every slide turns into shades of it, including the slides added later. Ask for the original colors and they come back.
 
 ## Campus Leaders and Ambassadors
 
