@@ -6,7 +6,7 @@ Notion gives its community leads (Campus Leaders and Ambassadors) a Figma file w
 
 1. Ask the user to duplicate the toolkit and send the link to the copy. Figma only lets a file use its own components, so the deck has to live in that copy.
 2. Install the kit there as usual. `install.js` finds the toolkit by its icon names (they end in `darkmode`) and answers `toolkit: true`.
-3. Use the icon names it returns. There are about 280 of them, not just the 51 in `layouts.md`.
+3. Use the names in `icons.md`. The official icons answer to the same names, so a deck works with and without the toolkit.
 
 If it answers `toolkit: false` but the user has official icons in the file, the names are different. Put an instance of each icon you need into the `Icons` frame on the `Deck Kit` page and name it, for example `rocket`. It works right away.
 
