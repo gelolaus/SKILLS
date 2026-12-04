@@ -359,4 +359,12 @@ L.news = { use: 'The future, as a front page', is: bold('news', { bg: 'red', a: 
     row('Story', 44, { fw: 1, a: 's' }, F('#color:paint', { d: 'v', w: 640, h: 470, bg: 'green', a: 'c', j: 'c', clip: 1 }, sticker('#icon', 'office', 400, 0)),
       col('Text', 20, { fw: 1 }, T('#sub', 'City hall planted the last one on Tuesday', 46, { b: 1, ls: -2.5, lh: 112, fw: 1, m: 3 }), T('#text', 'It began with one locked door and a borrowed shovel. Four years later, nobody here has bought lettuce. The mayor says the soup is excellent.', 34, { ff: 'serif', lh: 145, q: 'text', fw: 1, m: 7 }))))) };
 
+L.receipt = { use: 'Costs, hours or effort, as a receipt', is: bold('receipt', { bg: 'purple', d: 'h', a: 'c', p: [0, 0, 0, 150] },
+  heading({ w: 800, fw: 0, g: 32 }, H('What a garden really costs', 132, { m: 4 }), SUB('For the whole first season', { q: 'ink', m: 3 })),
+  col('Paper', 26, { x: 1080, y: -20, w: 640, h: 960, bg: 'canvas', p: [76, 56, 30, 56], fx: 'win' },
+    T('#paper', 'Rooftop Garden', 54, { b: 1, ls: -3, fw: 1, m: 1, ...mid }), T('#date', 'March to September', 27, { q: 'soft', fw: 1, m: 1, ...mid }), R('Line', { fw: 1, h: 3, bg: 'ink' }),
+    col('#items', 26, { fw: 1, fh: 1 }, [['Wood', '$120'], ['Soil', '$85'], ['Seeds', '$14'], ['Replacing the seeds', '$14'], ['Pizza for volunteers', '$310']].map(([a, b]) => row('item', 16, { fw: 1, a: 's' }, T('#text', a, 42, { ls: -1.5, lh: 120, fw: 1, m: 2 }), T('#value', b, 42, { b: 1, ls: -1.5, lh: 120 })))),
+    R('Line', { fw: 1, h: 3, bg: 'ink' }), row('Total', 0, { fw: 1 }, T('#label', 'Total', 62, { b: 1, ls: -3, fw: 1, m: 1 }), T('#total', '$543', 62, { b: 1, ls: -3 }))),
+  F('Edge', { x: 1080, y: 938, w: 640, h: 24, clip: 1 }, Array.from({ length: 16 }, (_, i) => R('Tooth', { x: i * 40 + 5.86, y: -14.14, w: 28.28, h: 28.28, bg: 'canvas', rot: 45 })))) };
+
 export const LAYOUTS = L;

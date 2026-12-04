@@ -386,3 +386,11 @@ The future, as a front page. Colors you can change: `fill`, `color`.
 ```js
 { layout: 'news', date: 'June 14, 2030', price: 'Free, like the lettuce', paper: 'The Rooftop Times', headline: 'Every roof in town is now a garden', icon: 'office', sub: 'City hall planted the last one on Tuesday', text: 'It began with one locked door and a borrowed shovel. Four years later, nobody here has bought lettuce. The mayor says the soup is excellent.' }
 ```
+
+### receipt
+
+Costs, hours or effort, as a receipt. Colors you can change: `fill`.
+
+```js
+{ layout: 'receipt', headline: 'What a garden really costs', sub: 'For the whole first season', paper: 'Rooftop Garden', date: 'March to September', items: [{ text: 'Wood', value: '$120' }, { text: 'Soil', value: '$85' }], label: 'Total', total: '$543' }
+```
