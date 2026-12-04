@@ -333,4 +333,9 @@ L.break = { use: 'A pause, with the time to be back', is: bold('break', { gs: 't
   sticker('#icon', 'coffee', 760, 8, { bx: 70, y: 170 }),
   heading({ w: 1150, fw: 0, g: 10 }, SUB('Short break. Be back at', { q: 'ink', z: 54, b: 1 }), H('10:45', 400, { m: 1, lh: 95, ls: -7 }))) };
 
+L.keys = { use: 'A shortcut worth remembering', is: bold('keys', { gs: 'violet', a: 'c', j: 'c', p: [0, 160], g: 80 },
+  heading({ a: 'c' }, H('The only shortcut you need', 116, mid)),
+  row('#keys', 44, {}, ['Ctrl', 'K'].map(s => row('key', 0, { r: 72, bg: 'ink', p: [14, 14, 44, 14], fx: 'win' }, row('Cap', 0, { h: 340, p: [0, 110], r: 58, bg: 'canvas', j: 'c' }, T('#text', s, 180, { b: 1, ls: -5 }))))),
+  SUB('Search everything. Works on every page.', { q: 'ink', z: 40, ...mid })) };
+
 export const LAYOUTS = L;

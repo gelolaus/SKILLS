@@ -346,3 +346,11 @@ A pause, with the time to be back. Colors you can change: `fill`.
 ```js
 { layout: 'break', icon: 'coffee', sub: 'Short break. Be back at', headline: '10:45' }
 ```
+
+### keys
+
+A shortcut worth remembering. Colors you can change: `fill`.
+
+```js
+{ layout: 'keys', headline: 'The only shortcut you need', keys: ['Ctrl', 'K'], sub: 'Search everything. Works on every page.' }
+```
