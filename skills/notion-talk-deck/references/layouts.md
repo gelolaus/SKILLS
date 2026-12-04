@@ -410,3 +410,11 @@ The question everybody types at night. Colors you can change: `fill`.
 ```js
 { layout: 'search', headline: 'Every gardener, at 2 a.m.', icon: 'search', text: 'why is my tomato', results: [{ start: 'why is my tomato', text: 'purple' }, { start: 'why is my tomato', text: 'angry' }] }
 ```
+
+### phone
+
+What a day feels like, as notifications. Colors you can change: `fill`.
+
+```js
+{ layout: 'phone', headline: 'Saturday, before anyone slept', sub: 'Nine people, one phone', date: 'Saturday, June 14', time: '6:02', alerts: [{ icon: 'sun', title: 'Weather', text: 'It will rain. Sorry.' }, { icon: 'dog', title: 'Biscuit', text: 'Ate the seed packets' }] }
+```

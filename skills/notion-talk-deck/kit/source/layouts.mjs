@@ -382,4 +382,10 @@ L.search = { use: 'The question everybody types at night', is: bold('search', { 
     row('Field', 30, { fw: 1, p: [38, 52] }, sticker('#icon', 'search', 84), T('#text', 'why is my tomato', 60, { b: 1, ls: -3, lh: 110 }), R('Cursor', { w: 5, h: 66, bg: 'link' })), R('Line', { fw: 1, h: 2, bg: 'line' }), R('Gap', { w: 1, h: 18 }),
     col('#results', 0, { fw: 1 }, [['why is my tomato ', 'purple'], ['why is my tomato ', 'angry'], ['why is my tomato ', 'a pepper'], ['why is my tomato ', 'gone']].map(([a, b]) => row('result', 13, { fw: 1, p: [15, 52, 15, 166] }, T('#start', a.trim(), 46, { q: 'mute', ls: -2 }), T('#text', b, 46, { b: 1, ls: -2, fw: 1, m: 1 }))))) ) };
 
+L.phone = { use: 'What a day feels like, as notifications', is: bold('phone', { bg: 'orange', d: 'h', a: 'c', p: [0, 0, 0, 150] },
+  heading({ w: 800, fw: 0, g: 32 }, H('Saturday, before anyone slept', 132, { m: 4 }), SUB('Nine people, one phone', { q: 'ink', m: 3 })),
+  F('Phone', { x: 1060, y: 70, w: 690, h: 1300, r: 110, bg: 'ink', clip: 1, fx: 'win' }, F('#fill:paint', { x: 20, y: 20, d: 'v', w: 650, h: 1260, r: 92, gs: 'dusk', p: [96, 26], a: 'c', g: 4, clip: 1 }, R('Island', { x: 235, y: 24, w: 180, h: 50, r: 25, bg: 'ink' }),
+    T('#date', 'Saturday, June 14', 34, { b: 1, ls: -1 }), T('#time', '6:02', 180, { b: 1, ls: -5, lh: 100 }), R('Gap', { w: 1, h: 22 }),
+    col('#alerts', 16, { fw: 1 }, [['sun', 'Weather', 'It will rain. Sorry.'], ['dog', 'Biscuit', 'Ate the seed packets'], ['package', 'Delivery', 'Your soil is in the lobby'], ['groups', 'Group chat', '214 new messages']].map(([i, a, b]) => row('alert', 22, { fw: 1, p: [20, 26], r: 38, bg: 'canvas', fx: 'card' }, sticker('#icon', i, 92), col('Text', 2, { fw: 1 }, T('#title', a, 32, { b: 1, ls: -1, fw: 1, m: 1 }), T('#text', b, 32, { q: 'soft', ls: -1, lh: 120, fw: 1, m: 2 }))))))) ) };
+
 export const LAYOUTS = L;
