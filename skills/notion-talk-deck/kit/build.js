@@ -62,7 +62,7 @@ const put = async (n, v, max) => {
   if (kind === 'bar') { n.resize(n.width, Math.max(6, n.maxHeight * v / max)); return paint(n, v === max ? 'green' : 'blue'); }
   if (kind === 'icon') {
     const [k, color] = v.split('|'), old = n.children[0]; if (color) await paint(n, color);
-    if (!icons[k]) return warn(`no icon called "${k}"`);
+    if (!icons[k]) { const parts = s => s.split('-').map(w => w.slice(0, 4)), near = Object.keys(icons).filter(n => parts(n).some(w => parts(k).includes(w))).slice(0, 6); return warn(`no icon called "${k}". ${near.length ? 'Close: ' + near.join(', ') + '. ' : ''}All names are in references/icons.md`); }
     const i = icons[k].createInstance ? icons[k].createInstance() : icons[k].clone(), a = old.rotation * Math.PI / 180, c = Math.cos(a), d = Math.sin(a); n.appendChild(i); i.name = 'art'; i.rescale(Math.max(old.width, old.height) / Math.max(i.width, i.height)); old.remove();
     i.relativeTransform = [[c, d, n.width / 2 - c * i.width / 2 - d * i.height / 2], [-d, c, n.height / 2 + d * i.width / 2 - c * i.height / 2]]; return;
   }
