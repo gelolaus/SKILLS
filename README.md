@@ -8,7 +8,7 @@ A collection of agent skills by [Angelo Laus](https://gelolaus.com). Each skill 
 | ----- | ------------ | ------- |
 | [conventional-commits](skills/conventional-commits/SKILL.md) | Writes commit messages in Angelo's Conventional Commits style: `type(scope): lowercase imperative subject` with a terse bullet body. Outputs the message only and never runs `git commit`. | `npx skills add gelolaus/SKILLS@conventional-commits` |
 | [ai-brain](skills/ai-brain/SKILL.md) | Lets any AI agent, solo or on a team, read from and log to a shared Notion "AI Brain" database so context survives switching agents. Creates the brain with the START HERE protocol if none exists. | `npx skills add gelolaus/SKILLS@ai-brain` |
-| [notion-talk-deck](skills/notion-talk-deck/SKILL.md) | Builds Notion-looking talk decks from a prompt in any AI agent: white 1920x1080 HTML slides, 16 copy-whole layouts, verified QR codes, speaker notes, and optional demo videos or Figma. | `npx skills add gelolaus/SKILLS@notion-talk-deck` |
+| [notion-talk-deck](skills/notion-talk-deck/SKILL.md) | Builds Notion-style slide decks in your Figma, for any topic. Comes with 27 layouts and 51 icons, and uses the official Notion Community toolkit if you have it. Needs the Figma MCP. | `npx skills add gelolaus/SKILLS@notion-talk-deck` |
 
 ## Install
 
