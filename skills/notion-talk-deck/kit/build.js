@@ -5,7 +5,7 @@ const SLIDES = [];
 const THEME = '';
 
 // The builder is stored in the file by install.js. It runs only if it matches this skill's copy exactly.
-const ENGINE = 'aad41eff08149817866d542c3e8df711903cc40c76459db69f561c2083472484';
+const ENGINE = '491439b33ec0b99a6044facdca6dcdff8cae59522ef0691eef7f9ff2a9595352';
 // SHA-256, so a changed builder in the file never runs.
 const sha256 = s => {
   const b = [...unescape(encodeURIComponent(s))].map(c => c.charCodeAt(0)), L = b.length * 8, K = [], frac = x => (x - Math.floor(x)) * 2 ** 32 | 0, r = (x, k) => x >>> k | x << 32 - k;

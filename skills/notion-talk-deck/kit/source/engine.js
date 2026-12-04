@@ -106,10 +106,17 @@ for (const d of SLIDES) {
   for (const [n, m] of fit) if (!n.removed && m) {
     const lines = () => Math.round(n.height / (n.fontSize * n.lineHeight.value / 100)), z = n.fontSize; while (lines() > m && n.fontSize > z * .7) n.fontSize = Math.floor(n.fontSize * .95);
     if (lines() > m) warn(`too long, cut it: "${n.characters.slice(0, 50)}"`);
+    else if (n.name === 'headline' && lines() > 2) warn(`the headline takes ${lines()} lines. Keep it to two: "${n.characters.slice(0, 50)}"`);
     if (z > 80 && lines() > 1) { const h = n.height; let lo = n.width / 2, hi = n.width; n.layoutSizingHorizontal = 'FIXED'; while (hi - lo > 8) { const w = (lo + hi) / 2; n.resize(w, n.height); if (n.height > h + 1) lo = w; else hi = w; } n.resize(Math.ceil(hi) + 2, n.height); }
   }
   links();
-  for (const [n] of fit) for (let p = n.parent, b = box(n); b && p !== deck; p = p.parent) if (p.clipsContent && (b.y + b.height > box(p).y + box(p).height + 2 || b.x + b.width > box(p).x + box(p).width + 2)) { warn(`cut off: "${n.characters.slice(0, 50)}"`); break; }
+  for (const [n] of fit) {
+    const b = !n.removed && box(n);
+    // Text that doesn't wrap can run out of a fixed-width box, such as a table cell, into its neighbor.
+    let out = false; for (let p = n.parent; b && p !== slide; p = p.parent) { const q = box(p); if (b.x + b.width > q.x + q.width + 2) { out = true; break; } }
+    if (out) { warn(`runs out of its box, shorten it: "${n.characters.slice(0, 50)}"`); continue; }
+    for (let p = n.parent; b && p !== deck; p = p.parent) if (p.clipsContent && (b.y + b.height > box(p).y + box(p).height + 2 || b.x + b.width > box(p).x + box(p).width + 2)) { warn(`cut off: "${n.characters.slice(0, 50)}"`); break; }
+  }
   const old = d.replace && order[d.replace - 1], i = old ? d.replace - 1 : d.at ? d.at - 1 : order.length; order.splice(i, old ? 1 : 0, slide); if (old) old.remove();
   slide.name = '00 ' + label; slide.y = 0; made.push(slide);
   order.forEach((s, k) => { s.x = k * 2040; s.name = String(k + 1).padStart(2, '0') + s.name.slice(2); });
