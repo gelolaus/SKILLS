@@ -1,6 +1,10 @@
 """Corporate, Notion-style soundtrack: felt piano + soft bass + brushes + room reverb.
 SFX: soft trackpad clicks, woody UI taps, mellow confirmations. Key sounds and whooshes are muted on purpose (they sounded scary and "AI-generated").
-import json, wave
+
+Usage: python soundtrack.py scene.html out.wav   (run export_events.py on the scene first)
+Needs: pip install numpy
+"""
+import json, os, wave
 import numpy as np
 
 SR = 48000
@@ -175,7 +179,7 @@ SFX = {'click': (tclick, 1.0), 'key': (lambda: np.zeros(10), 0), 'key2': (lambda
        'slide': (lambda: np.zeros(10), 0), 'end': (lambda: np.zeros(10), 0)}
 
 def build(name, out):
-    ev = json.load(open('events.json'))[name]; total = ev['total']
+    ev = json.load(open('events.json'))[os.path.basename(name)]; total = ev['total']
     m = music(total)
     fx = np.zeros_like(m)
     for t, kind in ev['events']:
