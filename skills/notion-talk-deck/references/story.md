@@ -29,6 +29,15 @@ Starting points. Swap layouts to fit the content.
 | Class report | 8 to 12 | cover, agenda, hook, diagram, chart, table, quote, lesson, thanks |
 | Event or club intro | 6 to 10 | cover, photos, cards, numbers, event, links, thanks |
 
+## Bold slides
+
+The full-color layouts (`wall`, `night`, `bento`, `podium`, `polaroids`, `myth`, `notes`, `break`, `keys`, `hero`, `ask`, `news`, `receipt`, `search`, `phone`) are for the moments people should feel. Use them where the energy changes: the opening, the turn, a break, the questions.
+
+- Use one bold slide for every three or four calm ones, and never two in a row.
+- Each one fits one kind of content. `receipt` needs real costs, `podium` a real top three, `messages` and `notes` real words. If the content isn't there, pick a calm layout.
+- `poll` and `ask` only work if the speaker will stop and listen. Ask before you add them.
+- `break` needs the real time to be back. Leave it out if nobody gave one.
+
 A good talk has a turn: something was hard, something changed, here is what to do with it. Put the surprising part in the first three slides.
 
 ## Words
