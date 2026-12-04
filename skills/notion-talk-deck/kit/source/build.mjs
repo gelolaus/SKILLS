@@ -1,4 +1,4 @@
-// Redraws ../../icons, then packs the icons, colors and layouts into ../deck-kit.svg. Run it after any edit in this folder.
+// Redraws ../../icons, packs the icons, colors and layouts into ../deck-kit.svg, and writes ../build.js. Run it after any edit in this folder.
 // Figma imports the pack as plain text layers, which ../install.js reads and draws.
 import fs from 'fs';
 import { ICONS, GROUPS, svg } from './icons.mjs';
@@ -83,3 +83,11 @@ Add one of these after the numbers: \`!\` fills it black, \`^\` makes it white (
 
 What makes it fit in: one clear object, two to eight shapes, and one solid black area. Take a screenshot and look at it before you use it. To see a finished recipe, open any file in \`icons/\` and read its \`data-ink\`.
 `);
+
+// The slide builder for agents: the SLIDES list on top, the engine below it.
+const engine = fs.readFileSync(new URL('./engine.js', import.meta.url), 'utf8').replace(/^\/\/.*\n/, '');
+fs.writeFileSync(new URL('../build.js', import.meta.url), `// Run in Figma (use_figma) after install.js. Turns the data in SLIDES into finished slides on the "Deck" page.
+// {layout, ...slots} adds a slide at the end, at: 3 inserts it as slide 3, replace: 3 rebuilds slide 3.
+const SLIDES = [];
+
+${engine}`);
