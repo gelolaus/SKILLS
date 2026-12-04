@@ -329,4 +329,8 @@ L.matrix = { use: 'Sort four things by two questions', is: slide('matrix', { d: 
     F('#boxes', { x: 70, y: 60, d: 'h', wrap: 1, w: 1010, g: 22 }, [['flash', 'Do it now', 'Fix the hose', 'green'], ['calendar-day', 'Plan it', 'Build a shed', 'blue'], ['coffee', 'If there is time', 'Paint the signs', 'yellow'], ['trash', 'Forget it', 'A koi pond', 'card']].map(([i, a, b, c]) =>
       F('box', { w: 494, h: 440 }, F('#fill:paint', { x: 0, y: 0, d: 'v', w: 494, h: 440, r: 40, bg: c, p: 40, j: 'b', clip: 1 }, sticker('#icon', i, 250, 8, { bx: 16, y: 16 }), R('Gap', { w: 1, h: 1 }), col('Text', 4, { fw: 1 }, T('#text', a, 50, { b: 1, ls: -3, lh: 108, fw: 1, m: 2 }), T('#note', b, 31, { fw: 1, m: 2 }))))))) ) };
 
+L.break = { use: 'A pause, with the time to be back', is: bold('break', { gs: 'teal', j: 'c', p: [0, 150] },
+  sticker('#icon', 'coffee', 760, 8, { bx: 70, y: 170 }),
+  heading({ w: 1150, fw: 0, g: 10 }, SUB('Short break. Be back at', { q: 'ink', z: 54, b: 1 }), H('10:45', 400, { m: 1, lh: 95, ls: -7 }))) };
+
 export const LAYOUTS = L;

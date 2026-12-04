@@ -338,3 +338,11 @@ Sort four things by two questions. Colors you can change: `fill`.
 ```js
 { layout: 'matrix', headline: 'What to do first', sub: 'Start top left. Skip bottom right.', left: 'Easy', right: 'Hard', top: 'Worth a lot', bottom: 'Worth a little', boxes: [{ icon: 'flash', text: 'Do it now', note: 'Fix the hose' }, { icon: 'calendar-day', text: 'Plan it', note: 'Build a shed' }] }
 ```
+
+### break
+
+A pause, with the time to be back. Colors you can change: `fill`.
+
+```js
+{ layout: 'break', icon: 'coffee', sub: 'Short break. Be back at', headline: '10:45' }
+```
