@@ -266,3 +266,11 @@ A journey with three to five stops.
 ```js
 { layout: 'path', headline: 'From a locked door to lunch', sub: 'Six months, five stops', stops: [{ icon: 'key', label: 'January', text: 'We got the key' }, { icon: 'package', label: 'March', text: 'First bed built' }] }
 ```
+
+### poll
+
+Ask the room to vote. Colors you can change: `fill`.
+
+```js
+{ layout: 'poll', headline: 'What should we plant next?', sub: 'Raise your hand for one', options: [{ label: 'A', icon: 'apple', text: 'Apples' }, { label: 'B', icon: 'chili-pepper', text: 'Chilies' }] }
+```

@@ -276,4 +276,10 @@ L.path = { use: 'A journey with three to five stops', is: slide('path', { p: [90
   F('#stops', { x: 0, y: 0, w: 1920, h: 1080 }, [['key', 'yellow', 'January', 'We got the key'], ['package', 'blue', 'March', 'First bed built'], ['rain', 'purple', 'April', 'Everything flooded'], ['groups', 'green', 'May', 'Neighbors came'], ['fork-and-knife', 'pink', 'June', 'Lunch for forty']].map(([i, c, a, b], k) =>
     col('stop', 0, { x: 220 + k * 370 - 175, y: Math.round(wave(220 + k * 370)) - 135, w: 350, a: 'c' }, disc('#icon', i, 270, c, k % 2 ? 6 : -6, { k: .74 }), R('Gap', { w: 1, h: 20 }), T('#label', a, 27, { q: 'soft', fw: 1, m: 1, ...mid }), T('#text', b, 37, { b: 1, ls: -2, lh: 115, fw: 1, m: 2, ...mid }))))) };
 
+L.poll = { use: 'Ask the room to vote', is: slide('poll', { p: [90, 100, 70, 100], g: 54, a: 'c' },
+  heading({ a: 'c' }, H('What should we plant next?', 120, mid), SUB('Raise your hand for one', mid)),
+  row('#options', 26, { fw: 1, fh: 1, a: 's' }, [['A', 'apple', 'red', 'Apples'], ['B', 'chili-pepper', 'yellow', 'Chilies'], ['C', 'flower', 'pink', 'Flowers'], ['D', 'cactus', 'green', 'A single cactus']].map(([l, i, c, s]) =>
+    F('option', { d: 'v', fw: 1, fh: 1 }, F('#fill:paint', { d: 'v', fw: 1, fh: 1, r: 44, bg: c, p: [36, 40, 40, 40], a: 'c', j: 'b' },
+      row('Key', 0, { fw: 1 }, row('#label', 0, { w: 72, h: 72, r: 36, bg: 'ink', j: 'c' }, T('#text', l, 34, { b: 1, ...white }))), sticker('#icon', i, 290, -5), T('#text', s, 46, { b: 1, ls: -3, lh: 105, fw: 1, m: 2, ...mid })))))) };
+
 export const LAYOUTS = L;
