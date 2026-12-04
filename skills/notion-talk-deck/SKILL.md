@@ -50,20 +50,25 @@ It adds a `Deck Kit` page with every layout, icon and color. If that page alread
 
 ## 5. Build the slides
 
-Take `kit/build.js`, put your slides in the `SLIDES` list at the top, and run all of it with `use_figma`:
+Take `kit/build.js`, put your slides in `SLIDES` at the top, and run all of it with `use_figma`:
 
 ```js
 const SLIDES = [
   { layout: 'hook', headline: 'Where does lunch come from?', query: 'where is our lettuce grown', results: ['The roof upstairs'] },
   { layout: 'thanks', headline: 'Thank you', name: 'Sam Rivera' },
 ];
+const THEME = '';
 ```
+
+`build.js` is short because the builder itself lives in the file, put there by `install.js`. If it answers `engine: 'missing'` or `engine: 'different'`, run `kit/build-full.js` once with the same `SLIDES` and `THEME`. It puts the builder back, and `build.js` works again from the next call. Never edit the builder in either file: `build.js` refuses to run a builder that doesn't match this skill's copy.
 
 Ten to twelve slides per call works well. Slot names are in `references/layouts.md`, icon names in `references/icons.md`. If no icon fits the topic, draw one. `icons.md` shows how, and it takes one line.
 
 - Add a slide in the middle: `{ at: 4, layout: ... }`. Rebuild slide 4: `{ replace: 4, layout: ... }`. Numbers and order update themselves.
 - Fix every line in `warnings`. Shorten the text first. Don't shrink it.
 - `uploads` lists empty photo boxes. Fill them with the user's pictures through `upload_assets` (`nodeIds`), or list them in your report.
+
+**One color for the whole deck.** If the user wants one, or has a brand color, set `THEME` once: a name (`yellow`, `green`, `pink`, `blue`, `orange`, `red`, `purple`, `teal`) or a hex code such as `'#2f80ed'`. Every bright color becomes a shade of it, painted backgrounds follow, and the file remembers it, so later calls can leave `THEME` empty. `'none'` brings the original colors back. Without a wish, leave it empty: the mix of colors is the Notion look.
 
 ## 6. Look at every slide
 
