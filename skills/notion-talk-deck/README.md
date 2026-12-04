@@ -1,62 +1,48 @@
 # notion-talk-deck
 
-Build Notion-looking slide decks and talks by prompting the AI agent you already use. White 1920x1080 slides, big black headlines, Notion product windows, QR and event-invite cards, AI chat-box mocks, stat cards, lesson slides, demo videos, and speaker notes.
+Tell your AI agent what your talk is about. It builds the slides in Figma, in the Notion look, and every word and shape stays editable. The talk can be about Notion or about anything else.
 
-The default output is one HTML deck that presents in a browser and prints to PDF, so it works in any agent that can write files. Figma is an optional route.
+![Nine slides from a talk about a rooftop garden, built with this skill](assets/preview.jpg)
 
-Files:
+## What you need
 
-- `SKILL.md`: the steps an agent follows (brief, story, clone slides, QR, look, notes, checks).
-- `assets/deck-kit/`: the starter `template.html`, a `gallery.html` of 16 copy-whole slide layouts, the stylesheets, and the presenter script.
-- `assets/video-kit/`: an optional kit that turns an HTML scene into a screen-recording style MP4 with a soundtrack.
-- `references/`: design system, archetypes, components, speaker notes, brief and copy rules, demo videos, and the Figma route.
-- `scripts/make_qr.py`: makes a QR and refuses to finish unless it decodes to the exact URL.
-- `scripts/check_deck.mjs`: lints a deck for leftover placeholders, slide ids, headlines, and QR boxes.
+- An AI agent with the [Figma MCP](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) connected. Claude Code, Codex, Cursor and VS Code can all connect to it.
+- A Figma plan that lets agents write to files: Professional, Education, Organization or Enterprise. Students and teachers can apply for Education for free.
 
-## Requirements
+Not connected yet? Ask your agent for a deck anyway. The skill tells it how to set Figma up.
 
-- An AI agent that can read and write files.
-- Node.js to run `scripts/check_deck.mjs`.
-- Python with `pip install segno zxing-cpp pillow` for QR codes.
-- Only for demo videos: Python with `playwright` and `numpy`, plus `ffmpeg`.
-
-## Install in Claude Code
+## Install
 
 ```bash
 npx skills add gelolaus/SKILLS@notion-talk-deck
 ```
 
-Or copy the folder by hand:
+Then ask for a deck.
 
-```bash
-git clone https://github.com/gelolaus/SKILLS
-cp -r SKILLS/skills/notion-talk-deck ~/.claude/skills/
-```
+**No skill support in your agent?** Copy the `notion-talk-deck` folder into your project and add this to the agent's instructions: `For slide decks, read notion-talk-deck/SKILL.md and follow it.`
 
-On Windows PowerShell:
+## Things to ask for
 
-```powershell
-Copy-Item -Recurse SKILLS\skills\notion-talk-deck $HOME\.claude\skills\
-```
+- "Make a 15 minute talk about our robotics club for the school fair."
+- "Turn these notes into a pitch deck with one chart and a QR code to our site."
+- "Add a slide about our sponsors after slide 6."
+- "Write speaker notes for this deck. I have 20 minutes."
 
-Then ask for a deck, or type `/notion-talk-deck`.
+## Campus Leaders and Ambassadors
 
-## Use in other tools (ChatGPT, Gemini, Cursor, Grok, and others)
+Do you have the Notion Community toolkit in Figma? Duplicate it and send your agent the link to the copy. The skill finds the toolkit by itself, then uses the official icons, the community logo and the event posters. Without it, you get the same layouts with the skill's own icons.
 
-Tools without skill support can still follow it from a project folder:
+## What's inside
 
-1. Copy the whole `notion-talk-deck` folder into your project.
-2. Put this line in the tool's custom instructions, project instructions, or rules file: `For slide decks, read notion-talk-deck/SKILL.md and follow it.`
-3. Ask for your deck. Open the generated `.html` file in a browser to present it. Press `G` for the grid, `F` for fullscreen, and print to PDF to share.
+| Folder | What it holds |
+| ------ | ------------- |
+| `SKILL.md` | The steps your agent follows |
+| `kit/` | 27 slide layouts, 51 icons, and the scripts that build them in Figma |
+| `references/` | Layout list, story tips, Figma setup, toolkit guide, speaker notes |
+| `assets/video-kit/` | Optional: make a demo that looks like a screen recording |
 
-## Example prompts
+To change a layout, color or icon, edit the files in `kit/source/`, run `node kit/source/build.mjs`, then install the kit again in a new Figma file.
 
-- "Make me a 20 minute talk deck on how our club uses Notion. I'm presenting at the campus event on Dec 13."
-- "Add an event invite slide with a QR code for https://example.com/event after slide 9."
-- "Write speaker notes for this deck, 30 minutes, with time for phones to scan the QR."
+## Good to know
 
-## Notes
-
-- Slides use Inter and Literata from Google Fonts. Notion's own typeface is not redistributable, so the look is close, not identical.
-- Brand logos are not bundled. Video scenes draw neutral lettered badges until you add logos you are allowed to use.
-- Mock apps should be copied from screenshots you provide, not from memory.
+This is a fan-made skill. It isn't made or endorsed by Notion. The icons were drawn for this skill, and no Notion artwork is included.
