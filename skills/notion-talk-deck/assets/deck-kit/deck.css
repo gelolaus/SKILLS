@@ -1,0 +1,68 @@
+/* notion-talk-deck: base tokens and slide frame. Slides are 1920x1080 and never reflow. */
+:root {
+  --canvas: #ffffff;
+  --ink: #000000;
+  --text: #37352f;
+  --text-2: #5f5e5b;
+  --label: #8a8986;
+  --source: #a8a6a2;
+  --card: #f6f5f4;
+  --panel: #f7f7f5;
+  --panel-stroke: #ecece9;
+  --stroke: #e9e9e7;
+  --pill-dark: #191918;
+  --pill-light: #f1f1ef;
+  --link: #2563eb;
+  --notion-blue: #2383e2;
+  --disc-yellow: #ffc95e;
+  --disc-green: #79eb92;
+  --disc-pink: #f7a8c4;
+  --disc-blue: #8ec5ff;
+  --disc-orange: #ffa463;
+  --disc-teal: #5fd0c6;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --margin: 160px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #e9e9e7; font-family: var(--sans); color: var(--text); }
+
+/* A slide is one fixed frame. deck.js scales it to the window, so authors write in 1920x1080 pixels. */
+.slide {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  background: var(--canvas);
+  overflow: hidden;
+  flex: none;
+}
+.slide > * { position: absolute; }
+
+/* Type */
+.h1 {
+  left: var(--margin); right: var(--margin);
+  font-weight: 600; font-size: 104px; line-height: 1.02; letter-spacing: -0.05em; color: var(--ink);
+}
+.h1--cover { font-size: 116px; }
+.h1--center { text-align: center; }
+.sub { font-size: 34px; line-height: 1.3; color: var(--text-2); letter-spacing: -0.01em; }
+.body { font-size: 26px; line-height: 1.4; color: var(--text); }
+.label { font-size: 22px; font-weight: 500; color: var(--label); }
+.source { font-size: 20px; color: var(--source); }
+.center { text-align: center; }
+
+/* Surfaces */
+.card { background: var(--card); border-radius: 30px; }
+.card--white { background: #fff; border: 2px solid var(--stroke); box-shadow: var(--shadow); }
+.panel { background: var(--panel); border: 2px solid var(--panel-stroke); border-radius: 18px; }
+
+/* Pills */
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  height: 56px; padding: 0 28px; border-radius: 999px;
+  font-size: 24px; font-weight: 500; background: var(--pill-light); color: var(--text); white-space: nowrap;
+}
+.pill--dark { background: var(--pill-dark); color: #fff; }
+.link { color: var(--link); }
