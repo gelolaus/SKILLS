@@ -80,6 +80,11 @@
   window.addEventListener("beforeprint", function () { frames.forEach(function (f) { f.hidden = false; fit(f, 1); }); });
   window.addEventListener("afterprint", layout);
 
+  window.addEventListener("hashchange", function () {
+    var n = parseInt((location.hash || "").slice(1), 10);
+    if (!isNaN(n) && n - 1 !== index) show(n - 1);
+  });
+
   var start = parseInt((location.hash || "").slice(1), 10);
   go(isNaN(start) ? 0 : start - 1);
   window.deck = { go: show, count: slides.length };
