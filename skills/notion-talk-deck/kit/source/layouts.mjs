@@ -376,4 +376,10 @@ L.ticket = { use: 'An invitation, a prize or a next step, as a ticket', is: slid
     F('#color:paint', { d: 'v', w: 440, fh: 1, r: [0, 44, 44, 0], bg: 'ink', a: 'c', j: 'c', g: 30 }, qr(320), T('#note', 'Scan to say yes', 30, { b: 1, ls: -1, ...white })),
     F('Notches', { x: 1190, y: -30, w: 60, h: 760 }, R('Notch', { x: 0, y: 0, w: 60, h: 60, r: 30, bg: 'canvas' }), R('Notch', { x: 0, y: 700, w: 60, h: 60, r: 30, bg: 'canvas' }), Array.from({ length: 19 }, (_, i) => R('Dot', { x: 25, y: 85 + i * 32.5, w: 10, h: 10, r: 5, bg: 'canvas' }))))) };
 
+L.search = { use: 'The question everybody types at night', is: bold('search', { bg: 'ink', a: 'c', p: [150, 0, 0, 0], g: 70 },
+  heading({ a: 'c', w: 1600, fw: 0 }, H('Every gardener, at 2 a.m.', 124, { ...white, ...mid })),
+  col('Box', 0, { w: 1280, r: 56, bg: 'canvas', fx: 'win', p: [0, 0, 34, 0], clip: 1 },
+    row('Field', 30, { fw: 1, p: [38, 52] }, sticker('#icon', 'search', 84), T('#text', 'why is my tomato', 60, { b: 1, ls: -3, lh: 110 }), R('Cursor', { w: 5, h: 66, bg: 'link' })), R('Line', { fw: 1, h: 2, bg: 'line' }), R('Gap', { w: 1, h: 18 }),
+    col('#results', 0, { fw: 1 }, [['why is my tomato ', 'purple'], ['why is my tomato ', 'angry'], ['why is my tomato ', 'a pepper'], ['why is my tomato ', 'gone']].map(([a, b]) => row('result', 13, { fw: 1, p: [15, 52, 15, 166] }, T('#start', a.trim(), 46, { q: 'mute', ls: -2 }), T('#text', b, 46, { b: 1, ls: -2, fw: 1, m: 1 }))))) ) };
+
 export const LAYOUTS = L;

@@ -402,3 +402,11 @@ An invitation, a prize or a next step, as a ticket. Colors you can change: `fill
 ```js
 { layout: 'ticket', headline: 'You have a seat', icon: 'plant', title: 'Planting day on the roof', facts: [{ label: 'Date', text: 'June 14' }, { label: 'Time', text: '10:00' }], url: 'https://example.com/garden', note: 'Scan to say yes' }
 ```
+
+### search
+
+The question everybody types at night. Colors you can change: `fill`.
+
+```js
+{ layout: 'search', headline: 'Every gardener, at 2 a.m.', icon: 'search', text: 'why is my tomato', results: [{ start: 'why is my tomato', text: 'purple' }, { start: 'why is my tomato', text: 'angry' }] }
+```
