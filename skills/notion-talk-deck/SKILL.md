@@ -13,7 +13,7 @@ Builds restrained, Notion-looking talk decks from a prompt, in any AI agent that
 
 | File | Read it when |
 | ---- | ------------ |
-| `assets/deck-kit/` | Always. `template.html` is the starter, `gallery.html` holds 16 copy-whole slide layouts, `deck.css` and `components.css` hold the styles, `deck.js` presents |
+| `assets/deck-kit/` | Always. `template.html` is only the empty shell (head, links, script). Take every slide, the cover included, from `gallery.html`, which holds 16 copy-whole layouts. `deck.css` and `components.css` hold the styles, `deck.js` presents |
 | `references/brief-and-copy.md` | Before you ask questions or write any slide text |
 | `references/archetypes.md` | When you pick layouts for the story |
 | `references/design-system.md` | When a slide needs something the archetypes do not cover |
@@ -25,10 +25,10 @@ Builds restrained, Notion-looking talk decks from a prompt, in any AI agent that
 ## Workflow
 
 1. **Get the brief.** Follow `references/brief-and-copy.md`. If the user gave only a topic, draft the arc and state your assumptions in two lines instead of interviewing them.
-2. **Agree the story in chat before building.** Hook, personal story, lessons (one slide each), where things are now, demo, call to action, closing line, thank you. A 30-minute talk is 20 to 24 slides. List each slide as `NN Title: archetype` and get a yes.
+2. **Agree the story in chat before building.** Hook, personal story, lessons (one slide each), where things are now, demo, call to action, closing line, thank you. A 30-minute talk is 20 to 24 slides. List each slide as `NN Title: archetype` and get a yes. If nobody can answer (a one-shot or unattended run), carry on with your plan, and put the plan and every assumption at the top of your report.
 3. **Set up the deck folder.** Copy `template.html` to the user's folder as the deck file, with `deck.css`, `components.css`, and `deck.js` beside it. Do not edit the kit files in this skill's folder.
 4. **Build by cloning.** For each slide, copy the matching archetype block from `gallery.html` into the deck, change its id to the next `sNN`, and replace the content. Cloning keeps type and spacing right; redrawing from scratch is where decks go wrong. Rename the page `<title>`.
-5. **Make every QR with the script.** `python scripts/make_qr.py "<url>" <stem>`, then paste the SVG into the card. It fails unless the code decodes to exactly the URL.
+5. **Make every QR with the script.** `python scripts/make_qr.py "<url>" <stem>`, then paste the SVG into the card. It fails unless the code decodes to exactly the URL. Script paths in this file are relative to the skill folder; from anywhere else, use the full path. `make_qr.py` writes its files into the current folder, so run it from the deck folder.
 6. **Look at it.** Open the deck and view each slide you touched. Use your browser or screenshot tool if you have one; otherwise tell the user how to open the file (`F` for fullscreen, `G` for the grid) and which slides to check. Fix overflow and collisions you see.
 7. **Write the speaker notes** (`references/speaker-notes.md`) when the user has a time slot or asks for them.
 8. **Run the checks.** `node scripts/check_deck.mjs <deck>.html` must exit 0.
@@ -45,9 +45,17 @@ These come from many rounds of review on real decks. They are why the output fee
 - Do not invent facts. Names, dates, venues, links, and numbers come from the user, written exactly as they gave them. A number with no source stays out.
 - Do not fetch photos or logos from the web, and never redraw another company's logo. Leave a gray placeholder and list it in the notes checklist.
 
+## When the user has not given you something
+
+Missing content is the normal case. Sort it before you write a word:
+
+- **Facts you must never make up:** names, roles, schools, dates, times, venues, links, and numbers. If it is missing, drop the element that needs it (an intro row, a date tile, the host row, a stat card) instead of writing "to confirm" on the slide. List what is missing in the report so the user can add it.
+- **Story you may draft:** the hook line, lesson headlines and lesson text. Write them from what the user told you, mark them as drafts in the report, and keep them modest, since the user will replace them.
+- **Derived numbers:** a difference or ratio of two numbers the user gave (310 minus 40) is allowed only when the notes say how it was derived. Do not pad a layout with a number just to fill a card; with fewer figures than cards, remove the cards and widen the rest.
+
 ## Output formats
 
-- **HTML (default).** Open `<deck>.html`. Arrow keys move, `G` shows the grid, `F` goes fullscreen, a number then Enter jumps to a slide.
+- **HTML (default).** Open `<deck>.html`. Arrow keys move, `G` shows the grid, `F` goes fullscreen, a number then Enter jumps to a slide. Fonts load from Google Fonts, so offline the deck falls back to system fonts. For a venue with weak Wi-Fi, tell the user to open it once beforehand or to export the PDF.
 - **PDF.** In the browser, print the deck and choose Save as PDF with margins set to none. Each slide is one 1920 x 1080 page.
 - **Figma.** Only when asked. Read `references/figma.md`.
 - **PowerPoint or Keynote.** Not built in. Export the PDF, or ask the user whether a different skill should convert it.
