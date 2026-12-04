@@ -27,6 +27,15 @@ Hook, personal story, lessons (one slide each), where things are now (numbers, w
 | `closing-quote` | s15 | The line to remember | One sentence, 96 px, centered |
 | `thank-you` | s16 | Last slide | Thank-you headline, Questions pill, thanks line, contacts footer |
 
+## Optional parts
+
+Archetypes assume a full set of facts. When you lack one, delete the element that needs it; do not write a placeholder on the slide.
+
+- `intro`: keep only the property rows you have (Role, Community, Honors, School, Status). One or two rows is fine.
+- `event-invite`: without a date, drop the calendar tile; without a venue, drop the location tile; without a host, drop the people row. A link alone still earns the QR card.
+- `numbers`: with two figures, use one large card and one medium card, or two equal cards. Do not invent a third.
+- `cover`: leave out the co-speaker pill, the host line, or the date pill when they do not apply.
+
 ## Rules that hold for every archetype
 
 - One idea per slide. If a slide needs two headlines, it is two slides.
