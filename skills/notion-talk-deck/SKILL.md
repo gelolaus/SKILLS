@@ -25,7 +25,7 @@ Ask this in one message, together with anything missing from step 3:
 
 - **Toolkit link:** build inside that copy. Read `references/toolkit.md`.
 - **Other Figma link:** build there. The kit adds its own pages and leaves the rest alone.
-- **No file:** make one with `create_new_file`, named after the talk.
+- **No file:** make one with `create_new_file`, named after the talk, with `editorType: 'design'`. It needs a `planKey`: call `whoami`, and if the user is on more than one team, ask which one.
 
 Skip the question if the user already sent a link or said no. The installer checks the file by itself and tells you whether it found the toolkit.
 
@@ -72,13 +72,13 @@ Ten to twelve slides per call works well. Slot names are in `references/layouts.
 
 ## 6. Look at every slide
 
-Screenshot each slide and look at it. Check for text that runs into something, a headline that breaks badly, an icon that doesn't fit the point, and the same layout twice in a row. Fix and look again.
+Screenshot each slide and look at it: `get_screenshot` with each id from `made`, or `await node.screenshot()` inside `use_figma` to see the images right away. Check for text that runs into something, a headline that breaks badly, an icon that doesn't fit the point, and the same layout twice in a row. Fix and look again.
 
 For a small change, edit the layer itself. Layers are named after their slots (`headline`, `sub`, `items`). For something no layout covers, copy the closest slide and change it, using only the `deck/` colors and `Deck/` backgrounds.
 
 ## 7. Notes and video, if wanted
 
-- Speaker notes or a time slot: `references/speaker-notes.md`.
+- Speaker notes, a timing plan, or both: `references/speaker-notes.md`. Write them only when the user asks. A talk length alone shapes the plan in step 3, not a notes file.
 - A demo that looks like a screen recording: `references/demo-videos.md`.
 
 ## 8. Report
