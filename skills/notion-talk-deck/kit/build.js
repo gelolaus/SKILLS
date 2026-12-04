@@ -5,8 +5,8 @@ const SLIDES = [];
 const kit = figma.root.children.find(p => p.name === 'Deck Kit');
 if (!kit) return { error: 'No "Deck Kit" page in this file. Run install.js first.' };
 await kit.loadAsync();
-let deck = figma.root.children.find(p => p.name === 'Deck');
-if (!deck) { deck = figma.createPage(); deck.name = 'Deck'; }
+let deck = figma.root.children.find(p => p.name === 'Deck'), [empty] = figma.root.children;
+if (!deck) { await empty.loadAsync(); deck = empty.name === 'Page 1' && !empty.children.length ? empty : figma.createPage(); deck.name = 'Deck'; }
 await figma.setCurrentPageAsync(deck);
 const V = Object.fromEntries((await figma.variables.getLocalVariablesAsync('COLOR')).map(v => [v.name.slice(5), v]));
 const S = Object.fromEntries((await figma.getLocalPaintStylesAsync()).map(s => [s.name.slice(5), s.id]));
@@ -118,4 +118,4 @@ for (const d of SLIDES) {
   order.forEach((s, k) => { s.x = k * 2040; s.name = String(k + 1).padStart(2, '0') + s.name.slice(2); });
 }
 const all = slides(); if (all[0]) deck.flowStartingPoints = [{ nodeId: all[0].id, name: 'Deck' }];
-return { made: made.map(s => ({ id: s.id, name: s.name })), uploads, warnings, total: all.length };
+return { made: made.filter(s => !s.removed).map(s => ({ id: s.id, name: s.name })), uploads, warnings, total: all.length };
