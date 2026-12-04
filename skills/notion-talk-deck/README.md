@@ -49,7 +49,7 @@ The skill comes with 275 icons. If your topic needs one that isn't here, your ag
 | Folder | What it holds |
 | ------ | ------------- |
 | `SKILL.md` | The steps your agent follows |
-| `kit/` | 27 slide layouts, and the scripts that build them in Figma |
+| `kit/` | 51 slide layouts, and the scripts that build them in Figma |
 | `icons/` | 275 icons as SVG files |
 | `references/` | Layout list, icon list, story tips, Figma setup, toolkit guide, speaker notes |
 | `assets/video-kit/` | Optional: make a demo that looks like a screen recording |
