@@ -32,6 +32,12 @@ Then ask for a deck.
 
 Do you have the Notion Community toolkit in Figma? Duplicate it and send your agent the link to the copy. The skill finds the toolkit by itself, then uses the official icons, the community logo and the event posters. Without it, you get the same layouts with the skill's own icons.
 
+## Layouts
+
+There are 51 layouts. Besides the classic Notion pages, windows and charts, 24 of them go bold: a chat, a receipt, a ticket, a front page, sticky notes, a podium, a poll, a phone full of notifications. Two of them take your own photos.
+
+![24 bold layouts, from a sticker wall to a phone lock screen](assets/more-slides.jpg)
+
 ## Icons
 
 The skill comes with 275 icons. If your topic needs one that isn't here, your agent draws it in the same style.
