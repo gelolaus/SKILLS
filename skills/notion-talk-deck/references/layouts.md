@@ -306,3 +306,11 @@ Break a myth. Colors you can change: `fill`.
 ```js
 { layout: 'myth', headline: 'You need a green thumb', myth: { icon: 'error', label: 'Myth', text: 'Some people just kill every plant they touch.' }, fact: { icon: 'circle-checkmark', label: 'Fact', text: 'They forgot to water it. Set an alarm.' } }
 ```
+
+### team
+
+Up to eight people.
+
+```js
+{ layout: 'team', headline: 'The people who water things', people: [{ icon: 'user', text: 'Sam', note: 'Started it' }, { icon: 'cat', text: 'Priya', note: 'Runs Saturdays' }] }
+```

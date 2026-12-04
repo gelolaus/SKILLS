@@ -305,4 +305,9 @@ L.myth = { use: 'Break a myth', is: bold('myth', { bg: 'card', a: 'c', p: [76, 1
   claim('#myth', { x: 130, y: 345, bg: 'ink', rot: -4 }, 'error', 'Myth', 'Some people just kill every plant they touch.', 'canvas'),
   claim('#fact', { x: 940, y: 325, bg: 'green', rot: 3 }, 'circle-checkmark', 'Fact', 'They forgot to water it. Set an alarm.', 'ink')) };
 
+L.team = { use: 'Up to eight people', is: slide('team', { p: [80, 120, 0, 120], g: 60, a: 'c' },
+  heading({ a: 'c' }, H('The people who water things', 112, mid)),
+  F('#people', { d: 'h', wrap: 1, w: 1680, g: 40, j: 'c' }, [['Sam', 'Started it', 'user', 'yellow'], ['Priya', 'Runs Saturdays', 'cat', 'pink'], ['Leo', 'Fixes the hose', 'robot', 'blue'], ['Ana', 'Knows every bug', 'duck', 'green'], ['Kai', 'Cooks', 'coffee', 'orange'], ['Noor', 'Takes the photos', 'camera', 'purple'], ['Jo', 'Finds the money', 'money-bag', 'teal'], ['Biscuit', 'Guards the gate', 'dog', 'red']].map(([a, b, i, c], k) =>
+    col('person', 4, { w: 390, a: 'c' }, disc('#icon', i, 256, c, k % 2 ? 5 : -5, { k: .76 }), R('Gap', { w: 1, h: 10 }), T('#text', a, 38, { b: 1, ls: -2, fw: 1, m: 1, ...mid }), T('#note', b, 27, { q: 'soft', fw: 1, m: 1, ...mid })))) ) };
+
 export const LAYOUTS = L;
