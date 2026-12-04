@@ -30,12 +30,21 @@ const placeholders = [
   "Talk title", "Event name", "Speaker name", "Co-speaker name", "Community name", "Your name",
   "example.com", "you@example.com", "Lesson in one line", "A story beat", "Demo video goes here",
   "Source one", "First photo", "First release", "Model name", "__QR__", "lorem ipsum",
+  "to confirm", "tbd", "todo",
 ];
 slides.forEach((s) => {
   const text = s.body.replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ");
   placeholders.forEach((p) => {
-    if (text.toLowerCase().includes(p.toLowerCase())) problems.push(`slide ${s.n}: placeholder text "${p}" is still there`);
+    const hit = p.length <= 4 ? new RegExp(`\\b${p}\\b`, "i").test(text) : text.toLowerCase().includes(p.toLowerCase());
+    if (hit) problems.push(`slide ${s.n}: placeholder text "${p}" is still there`);
   });
+});
+
+// 2b. Square-bracket text such as [your role] is an unfilled slot. Stage directions belong in the notes, not on slides.
+slides.forEach((s) => {
+  const text = s.body.replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ");
+  const m = text.match(/\[[^\]]{2,}\]/);
+  if (m) problems.push(`slide ${s.n}: unfilled slot ${m[0]}`);
 });
 
 // 3. Headlines are short sentences that end with a period (or ? or !).
