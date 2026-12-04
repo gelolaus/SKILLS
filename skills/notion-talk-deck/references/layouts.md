@@ -298,3 +298,11 @@ One to three photos with personality. Without a photo, a sticker shows instead. 
 ```js
 { layout: 'polaroids', headline: 'Proof that it happened', photos: [{ icon: 'hammer-wrench', photo: 'upload', text: 'The first shovel' }, { icon: 'friends', photo: 'upload', text: 'Nobody could stop smiling' }] }
 ```
+
+### myth
+
+Break a myth. Colors you can change: `fill`.
+
+```js
+{ layout: 'myth', headline: 'You need a green thumb', myth: { icon: 'error', label: 'Myth', text: 'Some people just kill every plant they touch.' }, fact: { icon: 'circle-checkmark', label: 'Fact', text: 'They forgot to water it. Set an alarm.' } }
+```

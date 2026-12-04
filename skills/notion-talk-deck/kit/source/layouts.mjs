@@ -299,4 +299,10 @@ L.polaroids = { use: 'One to three photos with personality. Without a photo, a s
   F('#photos', { x: 0, y: 0, w: 1920, h: 1080 }, [['The first shovel', 'hammer-wrench', 'yellow', 130, 318, -7], ['Nobody could stop smiling', 'friends', 'pink', 700, 372, 2], ['Lunch, finally', 'pizza', 'green', 1270, 318, 7]].map(([s, i, c, x, y, rot]) =>
     col('photo', 24, { x, y, w: 530, r: 10, bg: 'canvas', p: [26, 26, 32, 26], fx: 'win', rot }, F('#fill:paint', { d: 'v', fw: 1, h: 480, r: 4, bg: c, a: 'c', j: 'c', clip: 1 }, sticker('#icon', i, 380, -rot), R('#photo:photo', { x: 0, y: 0, w: 478, h: 480 })), T('#text', s, 36, { b: 1, ls: -1.5, fw: 1, m: 1, ...mid }))))) };
 
+const claim = (n, o, i, l, s, q) => F(n, { d: 'v', w: 850, h: 640, r: 52, p: [52, 60, 56, 60], j: 'b', fx: 'win', ...o }, row('Label', 22, { fw: 1 }, sticker('#icon', i, 110), T('#label', l, 44, { b: 1, ls: -2, q })), T('#text', s, 76, { b: 1, ls: -4, lh: 106, q, fw: 1, m: 5 }));
+L.myth = { use: 'Break a myth', is: bold('myth', { bg: 'card', a: 'c', p: [76, 160, 0, 160] },
+  heading({ a: 'c' }, H('You need a green thumb', 112, mid)),
+  claim('#myth', { x: 130, y: 345, bg: 'ink', rot: -4 }, 'error', 'Myth', 'Some people just kill every plant they touch.', 'canvas'),
+  claim('#fact', { x: 940, y: 325, bg: 'green', rot: 3 }, 'circle-checkmark', 'Fact', 'They forgot to water it. Set an alarm.', 'ink')) };
+
 export const LAYOUTS = L;
