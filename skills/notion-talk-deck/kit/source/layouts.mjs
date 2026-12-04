@@ -282,4 +282,10 @@ L.poll = { use: 'Ask the room to vote', is: slide('poll', { p: [90, 100, 70, 100
     F('option', { d: 'v', fw: 1, fh: 1 }, F('#fill:paint', { d: 'v', fw: 1, fh: 1, r: 44, bg: c, p: [36, 40, 40, 40], a: 'c', j: 'b' },
       row('Key', 0, { fw: 1 }, row('#label', 0, { w: 72, h: 72, r: 36, bg: 'ink', j: 'c' }, T('#text', l, 34, { b: 1, ...white }))), sticker('#icon', i, 290, -5), T('#text', s, 46, { b: 1, ls: -3, lh: 105, fw: 1, m: 2, ...mid })))))) };
 
+L.podium = { use: 'Winners, or a top three', is: bold('podium', { bg: 'card', p: [70, 130, 0, 130], g: 10, a: 'c' },
+  heading({ a: 'c' }, H('The vegetable awards', 112, mid), SUB('Voted by people who ate them', mid)),
+  row('#places', 0, { fw: 1, fh: 1, a: 'e', j: 'c' }, [['chili-pepper', 'Chili', '2', 'blue', 220, '31 votes', -8], ['apple', 'Apple', '1', 'yellow', 340, '54 votes', 0], ['leaf', 'Kale', '3', 'pink', 150, '2 votes', 8]].map(([i, s, n, c, h, v, r]) =>
+    col('place', 8, { w: 520, a: 'c' }, sticker('#icon', i, 270, r), T('#text', s, 50, { b: 1, ls: -3, fw: 1, m: 1, ...mid }),
+      F('#fill:paint', { d: 'h', fw: 1, h, r: [28, 28, 0, 0], bg: c, a: 'c', j: 'c', g: 26 }, T('#rank', n, 124, { b: 1, ls: -5, lh: 100 }), T('#note', v, 34, { b: 1, ls: -1 })))))) };
+
 export const LAYOUTS = L;

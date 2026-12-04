@@ -274,3 +274,11 @@ Ask the room to vote. Colors you can change: `fill`.
 ```js
 { layout: 'poll', headline: 'What should we plant next?', sub: 'Raise your hand for one', options: [{ label: 'A', icon: 'apple', text: 'Apples' }, { label: 'B', icon: 'chili-pepper', text: 'Chilies' }] }
 ```
+
+### podium
+
+Winners, or a top three. Colors you can change: `fill`.
+
+```js
+{ layout: 'podium', headline: 'The vegetable awards', sub: 'Voted by people who ate them', places: [{ icon: 'chili-pepper', text: 'Chili', rank: '2', note: '31 votes' }, { icon: 'apple', text: 'Apple', rank: '1', note: '54 votes' }] }
+```
