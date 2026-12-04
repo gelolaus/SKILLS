@@ -338,4 +338,8 @@ L.keys = { use: 'A shortcut worth remembering', is: bold('keys', { gs: 'violet',
   row('#keys', 44, {}, ['Ctrl', 'K'].map(s => row('key', 0, { r: 72, bg: 'ink', p: [14, 14, 44, 14], fx: 'win' }, row('Cap', 0, { h: 340, p: [0, 110], r: 58, bg: 'canvas', j: 'c' }, T('#text', s, 180, { b: 1, ls: -5 }))))),
   SUB('Search everything. Works on every page.', { q: 'ink', z: 40, ...mid })) };
 
+L.hero = { use: 'One photo that fills the slide. Without a photo, a sticker shows instead', is: bold('hero', { gs: 'mint', j: 'e', p: 64 },
+  sticker('#icon', 'plant', 1000, 8, { x: 940, y: -20 }), R('#photo:photo', { x: 0, y: 0, w: 1920, h: 1080 }),
+  col('Card', 18, { w: 1000, r: 44, bg: 'canvas', p: [48, 56], fx: 'win' }, H('This used to be a parking lot', 92, { m: 2 }), SUB('Third floor, behind the sticky door', { m: 2 }))) };
+
 export const LAYOUTS = L;

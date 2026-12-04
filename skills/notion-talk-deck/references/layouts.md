@@ -354,3 +354,11 @@ A shortcut worth remembering. Colors you can change: `fill`.
 ```js
 { layout: 'keys', headline: 'The only shortcut you need', keys: ['Ctrl', 'K'], sub: 'Search everything. Works on every page.' }
 ```
+
+### hero
+
+One photo that fills the slide. Without a photo, a sticker shows instead. Colors you can change: `fill`.
+
+```js
+{ layout: 'hero', icon: 'plant', photo: 'upload', headline: 'This used to be a parking lot', sub: 'Third floor, behind the sticky door' }
+```
