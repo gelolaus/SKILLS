@@ -242,3 +242,11 @@ One big claim on black. Colors you can change: `fill`, `glow`.
 ```js
 { layout: 'night', label: 'The big idea', headline: 'Nobody waters a garden alone', sub: 'So we gave every bed two names.', icon: 'groups' }
 ```
+
+### bento
+
+Many facts at a glance. Colors you can change: `fill`, `color1`, `color2`.
+
+```js
+{ layout: 'bento', icon: 'rocket', headline: 'Our first season on one slide', number: { value: '412', text: 'lunches served' }, quote: { text: 'I stayed because somebody remembered my name.', name: 'Priya, volunteer' }, art1: 'plant', art2: 'cake', items: [{ icon: 'home', text: 'One roof' }, { icon: 'friends', text: '38 regulars' }] }
+```

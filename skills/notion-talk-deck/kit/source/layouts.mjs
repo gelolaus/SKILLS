@@ -250,4 +250,14 @@ L.night = { use: 'One big claim on black', is: bold('night', { bg: 'ink', d: 'h'
   heading({ g: 38 }, row('#label', 0, { p: [12, 28], r: 40, l: 'soft', lw: 2 }, T('#text', 'The big idea', 26, white)), H('Nobody waters a garden alone', 146, { ...white, m: 4 }), SUB('So we gave every bed two names.', { q: 'faint', m: 3 })),
   F('#glow:paint', { d: 'v', w: 800, h: 800, r: 400, gs: 'dusk', a: 'c', j: 'c' }, sticker('#icon', 'groups', 600, -6))) };
 
+L.bento = { use: 'Many facts at a glance', is: slide('bento', { d: 'h', p: 56, g: 26, a: 's' },
+  col('Left', 26, { w: 930, fh: 1 },
+    F('#fill:paint', { d: 'v', fw: 1, fh: 1, r: 44, gs: 'violet', clip: 1, p: 60 }, sticker('#icon', 'rocket', 430, 10, { bx: -10, by: -50 }), H('Our first season on one slide', 96, { ...white, m: 5, fw: 0, w: 640 })),
+    row('Row', 26, { fw: 1, h: 340, a: 's' },
+      col('#number', 0, { fw: 1, fh: 1, r: 44, bg: 'yellow', p: [40, 44], j: 'b' }, T('#value', '412', 160, { b: 1, ls: -6, lh: 95, fw: 1, m: 1 }), T('#text', 'lunches served', 32, { b: 1, ls: -1.5, fw: 1, m: 2 })),
+      col('#quote', 0, { fw: 1, fh: 1, r: 44, bg: 'card', p: [40, 44], j: 'b' }, T('#text', 'I stayed because somebody remembered my name.', 36, { ff: 'serif', lh: 135, fw: 1, m: 5 }), T('#name', 'Priya, volunteer', 25, { q: 'soft', fw: 1, m: 1 })))),
+  col('Right', 26, { fw: 1, fh: 1 },
+    row('Row', 26, { fw: 1, h: 420, a: 's' }, F('#color1:paint', { d: 'v', fw: 1, fh: 1, r: 44, bg: 'green', a: 'c', j: 'c', clip: 1 }, sticker('#art1', 'plant', 320, -8)), F('#color2:paint', { d: 'v', fw: 1, fh: 1, r: 44, bg: 'pink', a: 'c', j: 'c', clip: 1 }, sticker('#art2', 'cake', 320, 8))),
+    col('#items', 10, { fw: 1, fh: 1, r: 44, bg: 'ink', p: [44, 52], j: 'c' }, [['home', 'One roof'], ['friends', '38 regulars'], ['calendar-day', 'Every Saturday'], ['money-bag', 'Zero debt']].map(([i, s]) => row('item', 26, { fw: 1, p: [11, 0] }, sticker('#icon', i, 72), T('#text', s, 42, { b: 1, ls: -2, ...white, fw: 1, m: 1 })))))) };
+
 export const LAYOUTS = L;
