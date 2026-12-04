@@ -59,7 +59,7 @@ const SLIDES = [
 ];
 ```
 
-Ten to twelve slides per call works well. Slot names are in `references/layouts.md`.
+Ten to twelve slides per call works well. Slot names are in `references/layouts.md`, icon names in `references/icons.md`. If no icon fits the topic, draw one. `icons.md` shows how, and it takes one line.
 
 - Add a slide in the middle: `{ at: 4, layout: ... }`. Rebuild slide 4: `{ replace: 4, layout: ... }`. Numbers and order update themselves.
 - Fix every line in `warnings`. Shorten the text first. Don't shrink it.
