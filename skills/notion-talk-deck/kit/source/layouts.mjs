@@ -367,4 +367,13 @@ L.receipt = { use: 'Costs, hours or effort, as a receipt', is: bold('receipt', {
     R('Line', { fw: 1, h: 3, bg: 'ink' }), row('Total', 0, { fw: 1 }, T('#label', 'Total', 62, { b: 1, ls: -3, fw: 1, m: 1 }), T('#total', '$543', 62, { b: 1, ls: -3 }))),
   F('Edge', { x: 1080, y: 938, w: 640, h: 24, clip: 1 }, Array.from({ length: 16 }, (_, i) => R('Tooth', { x: i * 40 + 5.86, y: -14.14, w: 28.28, h: 28.28, bg: 'canvas', rot: 45 })))) };
 
+L.ticket = { use: 'An invitation, a prize or a next step, as a ticket', is: slide('ticket', { p: [78, 0, 0, 0], a: 'c', g: 64 },
+  heading({ a: 'c' }, H('You have a seat', 124, mid)),
+  row('Ticket', 0, { w: 1660, h: 700, a: 's' },
+    F('#fill:paint', { d: 'v', fw: 1, fh: 1, r: [44, 0, 0, 44], bg: 'yellow', p: [64, 72], j: 'b', clip: 1 }, sticker('#icon', 'plant', 500, 10, { bx: 30, by: -70 }),
+      T('#title', 'Planting day on the roof', 112, { b: 1, ls: -5, lh: 100, w: 900, m: 3 }),
+      row('#facts', 64, {}, [['Date', 'June 14'], ['Time', '10:00'], ['Seat', 'Any crate']].map(([a, b]) => col('fact', 4, {}, T('#label', a, 27, {}), T('#text', b, 44, { b: 1, ls: -2 }))))),
+    F('#color:paint', { d: 'v', w: 440, fh: 1, r: [0, 44, 44, 0], bg: 'ink', a: 'c', j: 'c', g: 30 }, qr(320), T('#note', 'Scan to say yes', 30, { b: 1, ls: -1, ...white })),
+    F('Notches', { x: 1190, y: -30, w: 60, h: 760 }, R('Notch', { x: 0, y: 0, w: 60, h: 60, r: 30, bg: 'canvas' }), R('Notch', { x: 0, y: 700, w: 60, h: 60, r: 30, bg: 'canvas' }), Array.from({ length: 19 }, (_, i) => R('Dot', { x: 25, y: 85 + i * 32.5, w: 10, h: 10, r: 5, bg: 'canvas' }))))) };
+
 export const LAYOUTS = L;

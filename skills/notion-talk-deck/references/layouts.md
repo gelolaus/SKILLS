@@ -394,3 +394,11 @@ Costs, hours or effort, as a receipt. Colors you can change: `fill`.
 ```js
 { layout: 'receipt', headline: 'What a garden really costs', sub: 'For the whole first season', paper: 'Rooftop Garden', date: 'March to September', items: [{ text: 'Wood', value: '$120' }, { text: 'Soil', value: '$85' }], label: 'Total', total: '$543' }
 ```
+
+### ticket
+
+An invitation, a prize or a next step, as a ticket. Colors you can change: `fill`, `color`.
+
+```js
+{ layout: 'ticket', headline: 'You have a seat', icon: 'plant', title: 'Planting day on the roof', facts: [{ label: 'Date', text: 'June 14' }, { label: 'Time', text: '10:00' }], url: 'https://example.com/garden', note: 'Scan to say yes' }
+```
