@@ -347,4 +347,9 @@ L.recap = { use: 'Two to four things to remember', is: F('recap', { d: 'v', w: 1
     F('point', { d: 'v', fw: 1, fh: 1 }, F('#fill:paint', { d: 'v', fw: 1, fh: 1, bg: c, p: [64, 56], g: 18, clip: 1 },
       sticker('#icon', i, 520, k % 2 ? 8 : -8, { x: 60, by: -60 }), T('#number', String(k + 1), 130, { b: 1, ls: -5, lh: 100 }), T('#text', a, 84, { b: 1, ls: -4.5, lh: 102, fw: 1, m: 3 }), T('#note', b, 34, { lh: 135, fw: 1, m: 3 })))))) };
 
+L.ask = { use: 'Questions from the room', is: bold('ask', { bg: 'blue', a: 'c', j: 'c', p: [0, 180] },
+  F('#questions', { x: 0, y: 0, w: 1920, h: 1080 }, [['Do tomatoes like music?', 110, 90, -5, 0], ['How do I get a roof?', 1230, 110, 4, 1], ['Is the dog in charge?', 150, 860, 4, 1], ['What did it cost?', 1290, 850, -4, 0]].map(([s, x, y, rot, k]) =>
+    row('question', 0, { x, y, p: [32, 44], r: k ? [60, 60, 60, 10] : [60, 60, 10, 60], bg: k ? 'ink' : 'canvas', fx: 'float', rot }, T('#text', s, 42, { b: 1, ls: -2, q: k ? 'canvas' : 'ink' })))),
+  heading({ a: 'c', g: 10 }, sticker('#icon', 'hand', 250, -8), H('Ask me anything', 180, mid), SUB('Easy ones first, please', { q: 'ink', ...mid }))) };
+
 export const LAYOUTS = L;

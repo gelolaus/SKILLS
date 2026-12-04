@@ -370,3 +370,11 @@ Two to four things to remember. Colors you can change: `fill`.
 ```js
 { layout: 'recap', points: [{ icon: 'plant', number: '1', text: 'Start small', note: 'One bed. Two people.' }, { icon: 'pizza', number: '2', text: 'Feed people', note: 'They come back for lunch.' }] }
 ```
+
+### ask
+
+Questions from the room. Colors you can change: `fill`.
+
+```js
+{ layout: 'ask', questions: ['Do tomatoes like music?', 'How do I get a roof?'], icon: 'hand', headline: 'Ask me anything', sub: 'Easy ones first, please' }
+```
