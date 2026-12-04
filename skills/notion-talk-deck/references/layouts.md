@@ -226,3 +226,11 @@ Closing slide.
 ```js
 { layout: 'thanks', art: 'heart', headline: 'Thank you', sub: 'Questions? I am here until lunch.', pills: [{ icon: 'plant', text: 'Join on Saturday' }, { icon: 'book', text: 'Read the guide' }], name: 'Sam Rivera', contacts: [{ label: 'Email', text: 'sam@example.com' }, { label: 'Site', text: 'example.com/sam' }] }
 ```
+
+### wall
+
+Open or close with energy, inside a wall of stickers. Colors you can change: `fill`.
+
+```js
+{ layout: 'wall', icons: ['plant', 'sun'], headline: 'Welcome to the garden', sub: 'Grab a seat. We start at ten.' }
+```

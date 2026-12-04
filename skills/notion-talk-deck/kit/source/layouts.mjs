@@ -237,4 +237,13 @@ L.thanks = { use: 'Closing slide', is: slide('thanks', { p: [200, 160, 80, 160],
   col('Footer', 34, { fw: 1 }, line(), row('Row', 40, { fw: 1, a: 'e' }, T('#name', 'Sam Rivera', 44, { b: 1, ls: -3, w: 560 }),
     row('#contacts', 40, { fw: 1, a: 's' }, [['Email', 'sam@example.com'], ['Site', 'example.com/sam'], ['Club', 'Rooftop Garden']].map(([a, b]) => col('contact', 6, { fw: 1 }, T('#label', a, 20, { q: 'mute' }), T('#text', b, 26, { fw: 1, m: 1 }))))))) };
 
+// Bold slides: full color and big stickers.
+const bold = (n, o, ...c) => F(n, { d: 'v', w: 1920, h: 1080, clip: 1 }, F('#fill:paint', { d: 'v', w: 1920, h: 1080, clip: 1, ...o }, ...c));
+const sticker = (n, s, w, rot, o) => I(n, s, w, { k: 1, rot, ...o });
+const white = { q: 'canvas' };
+
+L.wall = { use: 'Open or close with energy, inside a wall of stickers', is: bold('wall', { bg: 'yellow', a: 'c', j: 'c', p: [0, 340] },
+  F('#icons', { x: 0, y: 0, w: 1920, h: 1080 }, [['plant', 60, 50, 240, -12], ['sun', 370, -50, 230, 8], ['chat', 660, 46, 170, -8], ['cat', 905, -46, 220, 6], ['gift', 1185, 44, 190, 10], ['coffee', 1435, -46, 240, -8], ['star', 1690, 70, 220, 12], ['camera', 1735, 385, 250, -10], ['pizza', 1650, 690, 230, 10], ['rocket', 1385, 850, 260, -14], ['heart', 1130, 890, 190, 8], ['duck', 850, 862, 200, -6], ['guitar', 560, 870, 240, 10], ['trophy', 285, 790, 240, -8], ['hand', 10, 840, 230, 12], ['rainbow', -50, 570, 240, -8], ['sparkle', 50, 320, 180, 8]].map(([s, x, y, w, r]) => sticker('icon', s, w, r, { x, y }))),
+  heading({ a: 'c', g: 26 }, H('Welcome to the garden', 196, mid), SUB('Grab a seat. We start at ten.', { q: 'ink', z: 40, ...mid }))) };
+
 export const LAYOUTS = L;
