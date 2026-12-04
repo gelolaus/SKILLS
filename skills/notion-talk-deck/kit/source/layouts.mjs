@@ -294,4 +294,9 @@ L.week = { use: 'A week, a schedule or a program', is: slide('week', { p: [84, 9
     col('day', 20, { fw: 1, fh: 1, p: [18, 8] }, row('Date', 12, { fw: 1, j: 'c' }, T('#label', a, 30, { q: 'mute' }), T('#date', b, 42, { b: 1, ls: -1 })),
       col('#events', 14, { fw: 1 }, e.map(([t, n, c]) => F('event', { d: 'v', fw: 1 }, F('#fill:paint', { d: 'v', fw: 1, bg: 'tag/' + c, r: 16, p: [28, 22, 44, 22], g: 8 }, T('#text', t, 34, { b: 1, ls: -1.5, lh: 112, fw: 1, m: 2 }), T('#time', n, 25, { q: 'soft', fw: 1, m: 1 }))))))))))) };
 
+L.polaroids = { use: 'One to three photos with personality. Without a photo, a sticker shows instead', is: bold('polaroids', { gs: 'sky', a: 'c', p: [72, 160, 0, 160] },
+  heading({ a: 'c' }, H('Proof that it happened', 124, mid)),
+  F('#photos', { x: 0, y: 0, w: 1920, h: 1080 }, [['The first shovel', 'hammer-wrench', 'yellow', 130, 318, -7], ['Nobody could stop smiling', 'friends', 'pink', 700, 372, 2], ['Lunch, finally', 'pizza', 'green', 1270, 318, 7]].map(([s, i, c, x, y, rot]) =>
+    col('photo', 24, { x, y, w: 530, r: 10, bg: 'canvas', p: [26, 26, 32, 26], fx: 'win', rot }, F('#fill:paint', { d: 'v', fw: 1, h: 480, r: 4, bg: c, a: 'c', j: 'c', clip: 1 }, sticker('#icon', i, 380, -rot), R('#photo:photo', { x: 0, y: 0, w: 478, h: 480 })), T('#text', s, 36, { b: 1, ls: -1.5, fw: 1, m: 1, ...mid }))))) };
+
 export const LAYOUTS = L;

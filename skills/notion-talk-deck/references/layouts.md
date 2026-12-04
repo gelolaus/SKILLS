@@ -290,3 +290,11 @@ A week, a schedule or a program. Colors you can change: `fill`.
 ```js
 { layout: 'week', headline: 'A normal week on the roof', tab: 'Calendar', days: [{ label: 'Mon', date: '9', events: [{ text: 'Water', time: '8:00' }, { text: 'Weeds', time: '9:00' }] }, { label: 'Tue', date: '10', events: [{ text: 'Compost', time: '17:00' }, { text: 'Pizza night', time: '19:00' }] }] }
 ```
+
+### polaroids
+
+One to three photos with personality. Without a photo, a sticker shows instead. Colors you can change: `fill`.
+
+```js
+{ layout: 'polaroids', headline: 'Proof that it happened', photos: [{ icon: 'hammer-wrench', photo: 'upload', text: 'The first shovel' }, { icon: 'friends', photo: 'upload', text: 'Nobody could stop smiling' }] }
+```
