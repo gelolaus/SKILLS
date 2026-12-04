@@ -16,7 +16,7 @@ The same trick adds any logo: drop it into the `Icons` frame, name it `our-logo`
 
 | Where | What |
 | ----- | ---- |
-| `cover` | `host: { icon: 'community-logo', text: 'Notion Community Manila' }` |
+| `cover` | `host: { icon: 'community-logo', text: 'Notion Community Your City' }` |
 | `lesson`, `section`, `quote`, `thanks` | Big official illustrations in the corner circles |
 | `event` | An official poster instead of the plain picture |
 
