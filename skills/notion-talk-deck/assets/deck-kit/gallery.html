@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notion talk deck gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:wght@400;500&display=swap">
+  <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="components.css">
+</head>
+<body>
+<!-- Gallery: one slide per archetype. Copy a <section> into your deck and replace the content.
+     Every block between "archetype: name" and "/archetype" is meant to be copied whole. -->
+<main class="deck">
+
+<!-- archetype: cover -->
+<section class="slide" id="s01">
+  <div class="label" style="left:160px;top:96px">Event name</div>
+  <div class="label" style="left:0;right:0;top:96px;text-align:center">Hosted by Community name</div>
+  <div class="pill" style="right:160px;top:84px">Dec 5, 2026</div>
+  <h1 class="h1 h1--cover" style="top:190px">Talk title.</h1>
+  <p class="sub" style="left:160px;top:330px;width:1300px">One plain line that says what the talk is about.</p>
+  <span class="pill pill--dark" style="left:160px;top:430px">Speaker name</span>
+  <span class="pill" style="left:420px;top:430px">Co-speaker name</span>
+  <div class="stage" style="left:160px;top:560px;width:1600px;height:640px">
+    <div class="win" style="position:absolute;left:150px;top:60px;width:1300px;height:620px">
+      <div class="win__bar"><i class="win__dot"></i><i class="win__dot"></i><i class="win__dot"></i><span class="win__crumb">Home</span></div>
+      <div class="win__body">
+        <div class="win__side"><div class="on">Home</div><div>Inbox</div><div>Meetings</div><div class="group">Workspace</div><div>Projects</div><div>Notes</div></div>
+        <div class="win__main"><div class="win__title">Good morning</div><div class="body" style="color:var(--text-2)">Recently visited</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /archetype -->
+
+<!-- archetype: intro -->
+<section class="slide" id="s02">
+  <h1 class="h1" style="top:300px;width:800px">Who I am.</h1>
+  <p class="sub" style="left:160px;top:560px;width:760px">Two or three plain lines about you, written the way you would say them out loud.</p>
+  <div class="card card--white" style="left:1040px;top:200px;width:720px;height:680px;padding:56px">
+    <div style="font-size:56px;font-weight:700;letter-spacing:-0.02em;margin-bottom:40px;position:static">Your name</div>
+    <dl class="props" style="position:static">
+      <dt>Role</dt><dd>What you do</dd>
+      <dt>Community</dt><dd><span class="tag tag--blue">Group name</span></dd>
+      <dt>Honors</dt><dd><span class="tag tag--yellow">One honor</span></dd>
+      <dt>School</dt><dd>School or company</dd>
+      <dt>Status</dt><dd><span class="tag tag--green">Building</span></dd>
+    </dl>
+  </div>
+</section>
+<!-- /archetype -->
+
+<!-- archetype: hook -->
+<section class="slide" id="s03">
+  <h1 class="h1 h1--center" style="top:200px;font-size:132px">One huge line that sets up the whole talk.</h1>
+  <div class="search" style="left:460px;top:640px;width:1000px">
+    <div class="search__input">What you wish you could ask</div>
+    <div class="search__row"><b>A result</b><span>Page</span></div>
+    <div class="search__row"><b>Another result</b><span>Database</span></div>
+  </div>
+</section>
+<!-- /archetype -->
+
+<!-- archetype: story-window -->
+<section class="slide" id="s04">
+  <h1 class="h1" style="top:110px">A story beat.</h1>
+  <p class="sub" style="left:160px;top:250px;width:1300px">One line that frames what the window shows.</p>
+  <div class="stage stage--warm" style="left:160px;top:380px;width:1600px;height:760px">
+    <div class="win" style="position:absolute;left:120px;top:50px;width:1360px;height:700px">
+      <div class="win__bar"><i class="win__dot"></i><i class="win__dot"></i><i class="win__dot"></i><span class="win__crumb">Projects</span></div>
+      <div class="win__body"><div class="win__main">
+        <div class="win__title">Projects</div>
+        <table class="db"><tr><th>Name</th><th>Status</th><th>Owner</th></tr>
+          <tr><td>First project</td><td><span class="tag tag--green">Done</span></td><td>You</td></tr>
+          <tr><td>Second project</td><td><span class="tag tag--yellow">In progress</span></td><td>You</td></tr>
+          <tr><td>Third project</td><td><span class="tag">Not started</span></td><td>Teammate</td></tr></table>
+      </div></div>
+    </div>
+  </div>
+</section>
+<!-- /archetype -->
+
+</main>
+<script src="deck.js"></script>
+</body>
+</html>
