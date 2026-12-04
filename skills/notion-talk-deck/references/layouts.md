@@ -234,3 +234,11 @@ Open or close with energy, inside a wall of stickers. Colors you can change: `fi
 ```js
 { layout: 'wall', icons: ['plant', 'sun'], headline: 'Welcome to the garden', sub: 'Grab a seat. We start at ten.' }
 ```
+
+### night
+
+One big claim on black. Colors you can change: `fill`, `glow`.
+
+```js
+{ layout: 'night', label: 'The big idea', headline: 'Nobody waters a garden alone', sub: 'So we gave every bed two names.', icon: 'groups' }
+```

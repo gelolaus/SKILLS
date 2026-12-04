@@ -246,4 +246,8 @@ L.wall = { use: 'Open or close with energy, inside a wall of stickers', is: bold
   F('#icons', { x: 0, y: 0, w: 1920, h: 1080 }, [['plant', 60, 50, 240, -12], ['sun', 370, -50, 230, 8], ['chat', 660, 46, 170, -8], ['cat', 905, -46, 220, 6], ['gift', 1185, 44, 190, 10], ['coffee', 1435, -46, 240, -8], ['star', 1690, 70, 220, 12], ['camera', 1735, 385, 250, -10], ['pizza', 1650, 690, 230, 10], ['rocket', 1385, 850, 260, -14], ['heart', 1130, 890, 190, 8], ['duck', 850, 862, 200, -6], ['guitar', 560, 870, 240, 10], ['trophy', 285, 790, 240, -8], ['hand', 10, 840, 230, 12], ['rainbow', -50, 570, 240, -8], ['sparkle', 50, 320, 180, 8]].map(([s, x, y, w, r]) => sticker('icon', s, w, r, { x, y }))),
   heading({ a: 'c', g: 26 }, H('Welcome to the garden', 196, mid), SUB('Grab a seat. We start at ten.', { q: 'ink', z: 40, ...mid }))) };
 
+L.night = { use: 'One big claim on black', is: bold('night', { bg: 'ink', d: 'h', a: 'c', p: [0, 120, 0, 150], g: 60 },
+  heading({ g: 38 }, row('#label', 0, { p: [12, 28], r: 40, l: 'soft', lw: 2 }, T('#text', 'The big idea', 26, white)), H('Nobody waters a garden alone', 146, { ...white, m: 4 }), SUB('So we gave every bed two names.', { q: 'faint', m: 3 })),
+  F('#glow:paint', { d: 'v', w: 800, h: 800, r: 400, gs: 'dusk', a: 'c', j: 'c' }, sticker('#icon', 'groups', 600, -6))) };
+
 export const LAYOUTS = L;
