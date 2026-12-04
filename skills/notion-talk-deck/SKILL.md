@@ -1,69 +1,87 @@
 ---
 name: notion-talk-deck
-description: "Use when the user wants slides, a deck, a talk, keynote, workshop or pitch in a Notion look: white 1920x1080 slides, big black headlines, Notion product windows, QR and event-invite cards, AI chat-box mocks, stat cards, lesson slides, demo videos and speaker notes. Also use to add a slide, QR slide or invite slide to an existing deck, or write speaker notes for one, even when the user never says Notion, Figma or skill."
+description: "Builds Notion-style slide decks in Figma, for any topic. Use when the user wants slides, a deck, a talk, keynote, pitch, workshop, class presentation or event slides in a Notion look, or wants to add, change or write speaker notes for slides in a deck made this way. Works for talks that have nothing to do with Notion. Needs the Figma MCP."
 ---
 
 # Notion talk deck
 
 Skill by Angelo Laus (gelolaus.com).
 
-Builds restrained, Notion-looking talk decks from a prompt, in any AI agent that can write files. The default output is one HTML deck that presents in a browser and exports to PDF. Figma is an optional route. The look comes from a fixed design system and a kit of tested slide layouts, so a first draft already looks finished and you spend your effort on the story.
+You write the story as plain data. Scripts in `kit/` draw it in the user's Figma file as finished, editable slides: white 1920x1080 canvas, big black headlines, Notion-style windows, painted backgrounds, hand-drawn icons and working QR codes. Never draw slides from scratch. The kit already has the spacing right.
 
-## Files
+Works in any AI agent with the Figma MCP. Follow the steps in order.
 
-| File | Read it when |
-| ---- | ------------ |
-| `assets/deck-kit/` | Always. `template.html` is only the empty shell (head, links, script). Take every slide, the cover included, from `gallery.html`, which holds 16 copy-whole layouts. `deck.css` and `components.css` hold the styles, `deck.js` presents |
-| `references/brief-and-copy.md` | Before you ask questions or write any slide text |
-| `references/archetypes.md` | When you pick layouts for the story |
-| `references/design-system.md` | When a slide needs something the archetypes do not cover |
-| `references/components.md` | A slide has a QR code, event card, photo, or a mock of another app |
-| `references/speaker-notes.md` | The user wants notes, or the talk has a time slot |
-| `references/demo-videos.md` | A slide needs a screen-recording demo |
-| `references/figma.md` | The user asked for Figma or has a Figma deck |
+## 1. Check Figma
 
-## Workflow
+You need a Figma tool called `use_figma`. If you don't have it, read `references/setup.md`, help the user connect it, and stop until it works. Never switch to HTML, PowerPoint or images instead.
 
-1. **Get the brief.** Follow `references/brief-and-copy.md`. If the user gave only a topic, draft the arc and state your assumptions in two lines instead of interviewing them.
-2. **Agree the story in chat before building.** Hook, personal story, lessons (one slide each), where things are now, demo, call to action, closing line, thank you. A 30-minute talk is 20 to 24 slides. List each slide as `NN Title: archetype` and get a yes. If nobody can answer (a one-shot or unattended run), carry on with your plan, and put the plan and every assumption at the top of your report.
-3. **Set up the deck folder.** Copy `template.html` to the user's folder as the deck file, with `deck.css`, `components.css`, and `deck.js` beside it. Do not edit the kit files in this skill's folder.
-4. **Build by cloning.** For each slide, copy the matching archetype block from `gallery.html` into the deck, change its id to the next `sNN`, and replace the content. Cloning keeps type and spacing right; redrawing from scratch is where decks go wrong. Rename the page `<title>`.
-5. **Make every QR with the script.** `python scripts/make_qr.py "<url>" <stem>`, then paste the SVG into the card. It fails unless the code decodes to exactly the URL. Script paths in this file are relative to the skill folder; from anywhere else, use the full path. `make_qr.py` writes its files into the current folder, so run it from the deck folder.
-6. **Look at it.** Open the deck and view each slide you touched. Use your browser or screenshot tool if you have one; otherwise tell the user how to open the file (`F` for fullscreen, `G` for the grid) and which slides to check. Fix overflow and collisions you see.
-7. **Write the speaker notes** (`references/speaker-notes.md`) when the user has a time slot or asks for them.
-8. **Run the checks.** `node scripts/check_deck.mjs <deck>.html` must exit 0.
-9. **Report** in a short table: what changed, per slide. Name anything only the user can do: drop in a photo or video, scan each QR with a phone, test sound in presentation mode. If a shared-memory skill such as `ai-brain` is available, log the work there.
+Before the first call, load Figma's own guide if your agent has one (a skill or resource named `figma-use`). If there is a `create_session` tool, call it once and reuse its id.
 
-## Rules that decide whether it looks right
+## 2. Pick the file
 
-These come from many rounds of review on real decks. They are why the output feels like Notion and not like a template.
+Ask this in one message, together with anything missing from step 3:
 
-- Restraint beats decoration: white canvas, near-black type, warm grays, one accent at a time. When in doubt, remove something.
-- One idea per slide. Headlines are short sentences that end with a period. Subheads are one plain line.
-- Use only the tokens in `deck.css`. A new color or font size is a sign the slide wants a different archetype.
-- Slides are fixed 1920 x 1080 frames with pixel positions, so they look identical on every screen and in the PDF. Never use `%`, `vw`, or `rem` inside a slide.
-- Do not invent facts. Names, dates, venues, links, and numbers come from the user, written exactly as they gave them. A number with no source stays out.
-- Do not fetch photos or logos from the web, and never redraw another company's logo. Leave a gray placeholder and list it in the notes checklist.
+> Do you have the Notion Community toolkit in Figma? Campus Leaders and Ambassadors usually do. If so, duplicate it and send me the link. I'll use the official icons, logo and event posters.
 
-## When the user has not given you something
+- **Toolkit link:** build inside that copy. Read `references/toolkit.md`.
+- **Other Figma link:** build there. The kit adds its own pages and leaves the rest alone.
+- **No file:** make one with `create_new_file`, named after the talk.
 
-Missing content is the normal case. Sort it before you write a word:
+Skip the question if the user already sent a link or said no. The installer checks the file by itself and tells you whether it found the toolkit.
 
-- **Facts you must never make up:** names, roles, schools, dates, times, venues, links, and numbers. If it is missing, drop the element that needs it (an intro row, a date tile, the host row, a stat card) instead of writing "to confirm" on the slide. List what is missing in the report so the user can add it.
-- **Story you may draft:** the hook line, lesson headlines and lesson text. Write them from what the user told you, mark them as drafts in the report, and keep them modest, since the user will replace them.
-- **Derived numbers:** a difference or ratio of two numbers the user gave (310 minus 40) is allowed only when the notes say how it was derived. Do not pad a layout with a number just to fill a card; with fewer figures than cards, remove the cards and widen the rest.
+## 3. Plan the story
 
-## Output formats
+Read `references/story.md`. Then send the plan in chat: one line per slide with its number, headline and layout from `references/layouts.md`. Build after the user says yes. If nobody can answer, build your plan and list your assumptions in the report.
 
-- **HTML (default).** Open `<deck>.html`. Arrow keys move, `G` shows the grid, `F` goes fullscreen, a number then Enter jumps to a slide. Fonts load from Google Fonts, so offline the deck falls back to system fonts. For a venue with weak Wi-Fi, tell the user to open it once beforehand or to export the PDF.
-- **PDF.** In the browser, print the deck and choose Save as PDF with margins set to none. Each slide is one 1920 x 1080 page.
-- **Figma.** Only when asked. Read `references/figma.md`.
-- **PowerPoint or Keynote.** Not built in. Export the PDF, or ask the user whether a different skill should convert it.
+**Never make up** names, dates, places, links, quotes, numbers or photos. If one is missing, leave that slot out. The slide closes the gap by itself.
 
-## Before saying it is done
+## 4. Install the kit (once per file)
 
-- `check_deck.mjs` exits 0 and you looked at every slide you changed.
-- Every QR decoded and every link is the one the user gave.
-- Slide ids and the speaker-notes numbering match the current order.
-- Videos: one per video slide, full bleed, sound on.
-- The report names what the user must still do.
+1. Get `kit/deck-kit.svg` into the file. Call `upload_assets` with `count: 1`, then send the file to the URL it returns:
+   ```bash
+   curl -F "file=@kit/deck-kit.svg;type=image/svg+xml" "<submitUrl>"
+   ```
+   No shell? Ask the user to drag `deck-kit.svg` onto the Figma canvas.
+2. Run `kit/install.js` with `use_figma`, unchanged. If it answers `again`, run it once more.
+
+It adds a `Deck Kit` page with every layout, icon and color. If that page already exists, skip this step.
+
+## 5. Build the slides
+
+Take `kit/build.js`, put your slides in the `SLIDES` list at the top, and run all of it with `use_figma`:
+
+```js
+const SLIDES = [
+  { layout: 'hook', headline: 'Where does lunch come from?', query: 'where is our lettuce grown', results: ['The roof upstairs'] },
+  { layout: 'thanks', headline: 'Thank you', name: 'Sam Rivera' },
+];
+```
+
+Ten to twelve slides per call works well. Slot names are in `references/layouts.md`.
+
+- Add a slide in the middle: `{ at: 4, layout: ... }`. Rebuild slide 4: `{ replace: 4, layout: ... }`. Numbers and order update themselves.
+- Fix every line in `warnings`. Shorten the text first. Don't shrink it.
+- `uploads` lists empty photo boxes. Fill them with the user's pictures through `upload_assets` (`nodeIds`), or list them in your report.
+
+## 6. Look at every slide
+
+Screenshot each slide and look at it. Check for text that runs into something, a headline that breaks badly, an icon that doesn't fit the point, and the same layout twice in a row. Fix and look again.
+
+For a small change, edit the layer itself. Layers are named after their slots (`headline`, `sub`, `items`). For something no layout covers, copy the closest slide and change it, using only the `deck/` colors and `Deck/` backgrounds.
+
+## 7. Notes and video, if wanted
+
+- Speaker notes or a time slot: `references/speaker-notes.md`.
+- A demo that looks like a screen recording: `references/demo-videos.md`.
+
+## 8. Report
+
+Give the link to the `Deck` page and a short list of what only the user can do: add photos, scan each QR code with a phone, check names and dates, click through once in Present mode. Say what you assumed.
+
+## What makes it look right
+
+- One idea per slide. Cut words before anything else.
+- Use at least five different layouts in a deck of ten or more.
+- Pick icons that mean something for this talk. Never keep a sample icon or sample text.
+- Two or three backgrounds per deck, not eight.
+- No Notion logo, and no claim that Notion is involved, unless the talk is about Notion and the user has the toolkit.
