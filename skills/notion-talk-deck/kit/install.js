@@ -147,5 +147,6 @@ for (const [i, k] of names.entries()) if (!made.has('kit/' + k)) {
   if (Date.now() - t0 > 20000) return { again: 'Run this script again to finish.', done: page.children.length - 1, of: names.length };
   const n = await draw(spec.layouts[k], page); n.name = 'kit/' + k; n.x = i % 3 * 2040; n.y = Math.floor(i / 3) * 1200;
 }
+figma.root.setSharedPluginData('notion_talk_deck', 'engine', spec.engine);
 sheet.remove();
 return { ready: true, layouts: names.length, toolkit: kit.length > 0, fonts: FF.body.family, icons: Object.keys(icons).length, ...(kit.length && { official: kit.length }) };

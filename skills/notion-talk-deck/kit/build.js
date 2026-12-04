@@ -2,120 +2,22 @@
 // {layout, ...slots} adds a slide at the end, at: 3 inserts it as slide 3, replace: 3 rebuilds slide 3.
 const SLIDES = [];
 
-const kit = figma.root.children.find(p => p.name === 'Deck Kit');
-if (!kit) return { error: 'No "Deck Kit" page in this file. Run install.js first.' };
-await kit.loadAsync();
-let deck = figma.root.children.find(p => p.name === 'Deck'), [empty] = figma.root.children;
-if (!deck) { await empty.loadAsync(); deck = empty.name === 'Page 1' && !empty.children.length ? empty : figma.createPage(); deck.name = 'Deck'; }
-await figma.setCurrentPageAsync(deck);
-const V = Object.fromEntries((await figma.variables.getLocalVariablesAsync('COLOR')).map(v => [v.name.slice(5), v]));
-const S = Object.fromEntries((await figma.getLocalPaintStylesAsync()).map(s => [s.name.slice(5), s.id]));
-const icons = {}; for (const n of kit.children.find(n => n.name === 'Icons').children) icons[n.name] = n.type === 'INSTANCE' ? await n.getMainComponentAsync() : n;
-const fonts = {}; for (const n of kit.findAllWithCriteria({ types: ['TEXT'] })) if (n.fontName.family) fonts[n.fontName.family + n.fontName.style] = n.fontName;
-for (const f of Object.values(fonts)) await figma.loadFontAsync(f);
-
-const warnings = [], uploads = []; let slide, label, fit;
-const warn = s => warnings.push(label + ': ' + s);
-const paint = async (n, v) => {
-  if (S[v]) await n.setFillStyleIdAsync(S[v]);
-  else if (V[v]) { const { r, g, b } = Object.values(V[v].valuesByMode)[0]; n.fills = [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r, g, b } }, 'color', V[v])]; }
-  else warn(`no color called "${v}"`);
-};
-const photo = (n, v) => { if (v === 'upload') uploads.push({ id: n.id, slide: label }); else n.fills = [{ type: 'IMAGE', scaleMode: 'FILL', imageHash: v }]; };
-
-// QR code, byte mode, error correction M, up to 106 characters.
-const qr = (box, url) => {
-  const b = [...unescape(encodeURIComponent(url))].map(c => c.charCodeAt(0)), v = [14, 26, 42, 62, 84, 106].findIndex(c => b.length <= c);
-  if (v < 0) return warn('this link is too long for a clean QR code, use a shorter one: ' + url);
-  const E = [10, 16, 26, 18, 24, 16][v], B = [1, 1, 1, 2, 2, 4][v], D = [16, 28, 44, 64, 86, 108][v], N = 21 + 4 * v;
-  const w = ('0100' + [b.length, ...b].map(x => x.toString(2).padStart(8, '0')).join('') + '0000').match(/.{8}/g).map(x => parseInt(x, 2));
-  for (let i = 0; w.length < D; i++) w.push(i % 2 ? 17 : 236);
-  const exp = [1]; for (let i = 1; i < 255; i++) exp[i] = exp[i - 1] * 2 ^ (exp[i - 1] > 127 ? 285 : 0);
-  const mul = (x, y) => x && y ? exp[(exp.indexOf(x) + exp.indexOf(y)) % 255] : 0;
-  let g = [1]; for (let i = 0; i < E; i++) g = [...g, 0].map((x, j) => x ^ mul(g[j - 1] || 0, exp[i]));
-  const data = [...Array(B)].map((_, i) => w.slice(i * D / B, (i + 1) * D / B));
-  const ecc = data.map(d => { const r = [...d, ...Array(E).fill(0)]; for (let i = 0; i < d.length; i++) { const f = r[i]; g.forEach((x, j) => { r[i + j] ^= mul(x, f); }); } return r.slice(d.length); });
-  const bits = [data, ecc].flatMap(s => s[0].flatMap((_, i) => s.map(k => k[i]))).map(x => x.toString(2).padStart(8, '0')).join('');
-  const grid = k => {
-    const m = [...Array(N)].map(() => Array(N)), set = (x, y, on) => { if (m[y] && x >= 0 && x < N) m[y][x] = !!on; };
-    for (let i = 0; i < N; i++) { set(6, i, i % 2 < 1); set(i, 6, i % 2 < 1); }
-    for (const [x, y] of [[3, 3], [N - 4, 3], [3, N - 4]]) for (let i = -4; i < 5; i++) for (let j = -4; j < 5; j++) set(x + i, y + j, ![2, 4].includes(Math.max(Math.abs(i), Math.abs(j))));
-    if (v) for (let i = -2; i < 3; i++) for (let j = -2; j < 3; j++) set(N - 7 + i, N - 7 + j, Math.max(Math.abs(i), Math.abs(j)) !== 1);
-    let r = k << 10; for (let i = 14; i > 9; i--) if (r >> i & 1) r ^= 1335 << i - 10;
-    const f = (k << 10 | r) ^ 21522;
-    for (let i = 0; i < 15; i++) { const on = f >> i & 1; i < 6 ? set(8, i, on) : i < 8 ? set(8, i + 1, on) : i < 9 ? set(7, 8, on) : set(14 - i, 8, on); i < 8 ? set(N - 1 - i, 8, on) : set(8, N - 15 + i, on); }
-    set(8, N - 8, 1);
-    let i = 0; for (let x = N - 1; x > 0; x -= 2) { if (x === 6) x = 5; for (let t = 0; t < N; t++) for (const c of [x, x - 1]) { const y = (x + 1) & 2 ? t : N - 1 - t; if (m[y][c] === undefined) set(c, y, (bits[i++] === '1') !== ([(c + y) % 2, y % 2, c % 3, (c + y) % 3, ((c / 3 | 0) + (y / 2 | 0)) % 2, c * y % 2 + c * y % 3, (c * y % 2 + c * y % 3) % 2, ((c + y) % 2 + c * y % 3) % 2][k] === 0)); } }
-    return m;
-  };
-  const same = m => m.reduce((s, r, y) => s + r.filter((c, x) => c === r[x + 1] || (m[y + 1] && c === m[y + 1][x])).length, 0);
-  const m = [0, 1, 2, 3, 4, 5, 6, 7].map(grid).sort((a, b) => same(a) - same(b))[0], u = Math.floor(box.width / (N + 8)), o = Math.floor((box.width - u * N) / 2);
-  const d = m.flatMap((r, y) => r.map((on, x) => on ? `M${x * u} ${y * u}h${u}v${u}h-${u}z` : '')).join('');
-  const n = figma.createNodeFromSvg(`<svg width="${N * u}" height="${N * u}" xmlns="http://www.w3.org/2000/svg"><path d="${d}" fill="#000"/></svg>`);
-  box.appendChild(n); n.x = n.y = o; n.name = 'QR ' + url;
-};
-
-const put = async (n, v, max) => {
-  const [name, kind] = n.name.replace('#', '').split(':'); n.name = name;
-  if (kind === 'photo' || v === 'upload') { for (const c of n.children || []) c.remove(); if (kind === 'icon') { n.cornerRadius = n.width / 2; await paint(n, 'card'); } return photo(n, v); }
-  if (kind === 'qr') return qr(n, v);
-  if (kind === 'bar') { n.resize(n.width, Math.max(6, n.maxHeight * v / max)); return paint(n, v === max ? 'green' : 'blue'); }
-  if (kind === 'icon') {
-    const [k, color] = v.split('|'), old = n.children[0]; if (color) await paint(n, color);
-    if (!icons[k]) { const parts = s => s.split('-').map(w => w.slice(0, 4)), near = Object.keys(icons).filter(n => parts(n).some(w => parts(k).includes(w))).slice(0, 6); return warn(`no icon called "${k}". ${near.length ? 'Close: ' + near.join(', ') + '. ' : ''}All names are in references/icons.md`); }
-    const i = icons[k].createInstance ? icons[k].createInstance() : icons[k].clone(), a = old.rotation * Math.PI / 180, c = Math.cos(a), d = Math.sin(a); n.appendChild(i); i.name = 'art'; i.rescale(Math.max(old.width, old.height) / Math.max(i.width, i.height)); old.remove();
-    i.relativeTransform = [[c, d, n.width / 2 - c * i.width / 2 - d * i.height / 2], [-d, c, n.height / 2 + d * i.width / 2 - c * i.height / 2]]; return;
+// The builder is stored in the file by install.js. It runs only if it matches this skill's copy exactly.
+const ENGINE = 'bee6fc48d75d6b2f9009d651f0bd8ac4caa2a2e2a3de151439fee3bfcdf14401';
+// SHA-256, so a changed builder in the file never runs.
+const sha256 = s => {
+  const b = [...unescape(encodeURIComponent(s))].map(c => c.charCodeAt(0)), L = b.length * 8, K = [], frac = x => (x - Math.floor(x)) * 2 ** 32 | 0, r = (x, k) => x >>> k | x << 32 - k;
+  let H = []; for (let n = 2; K.length < 64; n++) if ([...Array(n).keys()].slice(2).every(d => n % d)) { if (H.length < 8) H.push(frac(n ** .5)); K.push(frac(Math.cbrt(n))); }
+  b.push(128); while (b.length % 64 !== 56) b.push(0); b.push(0, 0, 0, 0, L >>> 24 & 255, L >>> 16 & 255, L >>> 8 & 255, L & 255);
+  for (let o = 0; o < b.length; o += 64) {
+    const w = []; for (let i = 0; i < 64; i++) w[i] = i < 16 ? b[o + 4 * i] << 24 | b[o + 4 * i + 1] << 16 | b[o + 4 * i + 2] << 8 | b[o + 4 * i + 3] : (r(w[i - 2], 17) ^ r(w[i - 2], 19) ^ w[i - 2] >>> 10) + w[i - 7] + (r(w[i - 15], 7) ^ r(w[i - 15], 18) ^ w[i - 15] >>> 3) + w[i - 16] | 0;
+    let [a, c, d, e, f, g, h, k] = H;
+    for (let i = 0; i < 64; i++) { const t = k + (r(f, 6) ^ r(f, 11) ^ r(f, 25)) + (f & g ^ ~f & h) + K[i] + w[i] | 0, u = (r(a, 2) ^ r(a, 13) ^ r(a, 22)) + (a & c ^ a & d ^ c & d) | 0; k = h; h = g; g = f; f = e + t | 0; e = d; d = c; c = a; a = t + u | 0; }
+    H = [a, c, d, e, f, g, h, k].map((x, i) => H[i] + x | 0);
   }
-  if (n.type === 'TEXT') { const m = n.maxLines; n.textTruncation = 'DISABLED'; n.characters = String(v); fit.push([n, m]); return; }
-  if (kind === 'tag') {
-    const [s, color] = String(v).split('|'); await put(n.children[0], s); n.paddingLeft = n.paddingRight = color ? 11 : 0;
-    if (color) await paint(n, 'tag/' + color); else n.fills = []; return paint(n.children[0], color ? 'on/' + color : 'text');
-  }
-  if (Array.isArray(v)) {
-    const kids = [...n.children], all = v.map((_, i) => kids[i] || kids[kids.length - 1].clone()); all.forEach(c => n.appendChild(c)); kids.slice(v.length).forEach(c => c.remove());
-    // Items without an icon share the first one's, so every row lines up.
-    const top = Math.max(...v.map(x => +(x && x.value) || 0)), icon = v[0] && v[0].icon !== 'upload' && v[0].icon;
-    for (const [i, c] of all.entries()) await put(c, icon && !Array.isArray(v[i]) && c.findOne && c.findOne(x => x.name === '#icon:icon') ? { icon, ...(typeof v[i] === 'object' ? v[i] : { text: v[i] }) } : v[i], top);
-    return;
-  }
-  await fill(n, typeof v === 'object' ? v : { text: v }, max);
+  return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
 };
-const fill = async (n, d, max, seen) => {
-  const own = !seen; seen = seen || new Set();
-  for (const c of [...n.children]) {
-    if (c.type === 'INSTANCE' || c.type === 'TEXT' && c.name[0] !== '#') continue;
-    const [k, kind] = c.name.slice(1).split(':');
-    if (c.name[0] !== '#') { await fill(c, d, max, seen); continue; }
-    seen.add(k);
-    if (kind === 'paint') { if (d[k]) await paint(c, d[k]); c.name = k; await fill(c, d, max, seen); } else if (d[k] === undefined || d[k] === null || d[k] === false) c.remove(); else await put(c, d[k], max);
-  }
-  if (own) for (const k of Object.keys(d)) if (!seen.has(k) && !['layout', 'at', 'replace'].includes(k)) warn(`"${k}" has no place here. Use: ${[...seen].join(', ')}`);
-};
-const box = n => n.absoluteBoundingBox;
-const links = () => {
-  const layer = slide.children.find(n => n.name === 'Links'), get = k => slide.findOne(n => n.name === k); if (!layer) return;
-  const from = get('from'), hub = get('hub'), to = get('to'), o = box(slide); if (!hub) return;
-  const h = box(hub), y = h.y + h.height / 2, line = (x1, y1, x2, y2) => `M ${x1 - o.x} ${y1 - o.y} C ${(x1 + x2) / 2 - o.x} ${y1 - o.y} ${(x1 + x2) / 2 - o.x} ${y2 - o.y} ${x2 - o.x} ${y2 - o.y}`;
-  const paths = [...(from ? from.children.map(c => { const b = box(c); return line(b.x + b.width, b.y + b.height / 2, h.x, y); }) : []), ...(to ? [line(h.x + h.width, y, box(to).x, y)] : [])];
-  for (const p of paths) { const s = figma.createNodeFromSvg(`<svg width="1920" height="1080" xmlns="http://www.w3.org/2000/svg"><path d="${p}" fill="none" stroke="#c9c7c2" stroke-width="2.5" stroke-dasharray="5 7"/></svg>`); layer.appendChild(s); s.x = s.y = 0; s.name = 'Link'; }
-};
-
-const slides = () => deck.children.filter(n => /^\d\d /.test(n.name)).sort((a, b) => a.x - b.x), made = [];
-for (const d of SLIDES) {
-  const master = kit.children.find(n => n.name === 'kit/' + d.layout), order = slides(); label = (d.headline || d.quote || d.layout).slice(0, 40);
-  if (!master) { warn(`no layout called "${d.layout}"`); continue; }
-  slide = master.clone(); deck.appendChild(slide); fit = []; await fill(slide, d);
-  // Shrink long text to its line limit, then even out the lines of big text.
-  for (const [n, m] of fit) if (!n.removed && m) {
-    const lines = () => Math.round(n.height / (n.fontSize * n.lineHeight.value / 100)), z = n.fontSize; while (lines() > m && n.fontSize > z * .7) n.fontSize = Math.floor(n.fontSize * .95);
-    if (lines() > m) warn(`too long, cut it: "${n.characters.slice(0, 50)}"`);
-    if (z > 80 && lines() > 1) { const h = n.height; let lo = n.width / 2, hi = n.width; n.layoutSizingHorizontal = 'FIXED'; while (hi - lo > 8) { const w = (lo + hi) / 2; n.resize(w, n.height); if (n.height > h + 1) lo = w; else hi = w; } n.resize(Math.ceil(hi) + 2, n.height); }
-  }
-  links();
-  for (const [n] of fit) for (let p = n.parent, b = box(n); b && p !== deck; p = p.parent) if (p.clipsContent && (b.y + b.height > box(p).y + box(p).height + 2 || b.x + b.width > box(p).x + box(p).width + 2)) { warn(`cut off: "${n.characters.slice(0, 50)}"`); break; }
-  const old = d.replace && order[d.replace - 1], i = old ? d.replace - 1 : d.at ? d.at - 1 : order.length; order.splice(i, old ? 1 : 0, slide); if (old) old.remove();
-  slide.name = '00 ' + label; slide.y = 0; made.push(slide);
-  order.forEach((s, k) => { s.x = k * 2040; s.name = String(k + 1).padStart(2, '0') + s.name.slice(2); });
-}
-const all = slides(); if (all[0]) deck.flowStartingPoints = [{ nodeId: all[0].id, name: 'Deck' }];
-return { made: made.filter(s => !s.removed).map(s => ({ id: s.id, name: s.name })), uploads, warnings, total: all.length };
+const code = figma.root.getSharedPluginData('notion_talk_deck', 'engine');
+if (!code) return { engine: 'missing', fix: 'Run kit/build-full.js with the same SLIDES. It stores the builder, so the next calls can use this short script again.' };
+if (sha256(code) !== ENGINE) return { engine: 'different', fix: 'The builder in this file comes from another version of the skill, or someone changed it. Run kit/build-full.js with the same SLIDES. It replaces it.' };
+return await (0, eval)('(' + code + ')')(SLIDES);
