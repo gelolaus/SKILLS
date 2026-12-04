@@ -121,7 +121,7 @@ for (const d of SLIDES) {
   slide.name = '00 ' + label; slide.y = 0; made.push(slide);
   order.forEach((s, k) => { s.x = k * 2040; s.name = String(k + 1).padStart(2, '0') + s.name.slice(2); });
 }
-// Theme: one color for the whole deck. Bright colors become three shades of it, and painted backgrounds the gradient closest to it.
+// Theme: one color for the whole deck. Bright colors become three shades of it, and painted backgrounds and strips the gradient closest to it.
 // THEME is a color name or a hex code. The file remembers it, so later slides follow. 'none' brings the original colors back.
 const NS = 'notion_talk_deck', BRIGHT = ['yellow', 'green', 'pink', 'blue', 'orange', 'red', 'purple', 'teal'];
 const GLOW = { yellow: 'ember', orange: 'ember', red: 'ember', pink: 'dusk', purple: 'violet', blue: 'sky', teal: 'teal', green: 'mint' };
@@ -158,7 +158,7 @@ if (theme || (THEME === 'none')) {
       let was = n.getSharedPluginData(NS, 'color');
       if (!was) {
         const f = Array.isArray(n.fills) && n.fills.length === 1 && n.fills[0], k = f && f.boundVariables && f.boundVariables.color && varName[f.boundVariables.color.id], g = typeof n.fillStyleId === 'string' && styleName[n.fillStyleId];
-        was = BRIGHT.includes(k) ? 'color:' + k : g && g !== 'strip' ? 'style:' + g : ''; if (!was) continue;
+        was = BRIGHT.includes(k) ? 'color:' + k : g ? 'style:' + g : ''; if (!was) continue;
         n.setSharedPluginData(NS, 'color', was);
       }
       const [kind, k] = was.split(':');
