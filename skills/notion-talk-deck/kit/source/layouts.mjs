@@ -25,7 +25,7 @@ const slide = (n, o, ...c) => F(n, { d: 'v', w: 1920, h: 1080, bg: 'canvas', cli
 
 const line = () => R('Line', { fw: 1, h: 1.5, bg: 'line' });
 const pills = (...a) => row('#pills', 14, {}, a.map(([s, i], k) => row('pill', 12, { p: [20, 38], r: 40, bg: k ? 'pill' : 'ink' }, I('#icon', i, 34), T('#text', s, 28, { b: 1, q: k ? 'ink' : 'canvas' }))));
-const tag = (n, s, z = 19, c) => row(n + ':tag', 0, { p: [4, 11], r: 7, bg: c && 'tag/' + c }, T('text', s, z, { q: c ? 'on/' + c : 'text' }));
+const tag = (n, s, z = 19, c) => row(n + ':tag', 0, { p: [4, c ? 11 : 0], r: 7, bg: c && 'tag/' + c }, T('text', s, z, { q: c ? 'on/' + c : 'text' }));
 const button = (n, s) => row(n, 0, { p: [12, 26], r: 24, bg: 'dark', j: 'c' }, T('#text', s, 20, { b: 1, q: 'canvas' }));
 const disc = (n, s, w, color, rot, o) => I(n, s, w, { bg: color, r: w / 2, k: .76, rot, ...o });
 
@@ -43,7 +43,7 @@ const page = (z, strip, icon, title, ...c) => col('Page', -z / 2, { fw: 1, fh: 1
   col('Content', 16, { fw: 1, p: [0, 64] }, I('#icon', icon, z), T('#title', title, 44, { b: 1, ls: -2.5, lh: 115, fw: 1, m: 2 }), ...c));
 const stage = (g, o, ...c) => F('#fill:paint', { d: 'v', a: 'c', w: 1500, fh: 1, gs: g, r: [32, 32, 0, 0], clip: 1, p: [52, 130, 0, 130], ...o }, ...c);
 const dock = a => row('Dock row', 0, { x: 0, by: 36, w: 1500, j: 'c' },
-  row('#dock', 14, { p: 15, r: 30, bg: 'glass', fx: 'glass' }, a.map(i => I('icon', i, 76, { bg: 'canvas', r: 18, k: .74, fx: 'tile' }))));
+  row('#dock', 14, { p: 15, r: 30, bg: 'glass', l: 'edge', lw: 1.5, fx: 'glass' }, a.map(i => I('icon', i, 76, { bg: 'canvas', r: 18, k: .74, fx: 'tile' }))));
 const prop = (label, s, c, z = 20) => row('prop', 0, { fw: 1, p: [z / 4, 0] }, T('#label', label, z, { q: 'mute', w: z * 9 }), row('Value', 0, { fw: 1 }, tag('#text', s, z, c)));
 const photo = o => R('#photo:photo', { fw: 1, r: 28, bg: 'card', ...o });
 
@@ -64,7 +64,7 @@ L.cover = { use: 'Opening slide', is: slide('cover', { p: [46, 60, 0, 60], g: 38
   pills(['Start with one bed', 'plant'], ['Bring a friend', 'friends']),
   stage('forest', {}, win('Garden HQ', {},
     nav([['home', 'Home'], ['calendar-day', 'Watering'], ['checkbox', 'Jobs'], ['book', 'Guides'], ['friends', 'Members']]),
-    page(84, 104, 'plant', 'Garden HQ', col('#props', 2, { fw: 1 }, prop('Season', 'Spring', 'green'), prop('Beds', '12')))),
+    page(84, 104, 'plant', 'Garden HQ')),
     dock(['plant', 'calendar-day', 'friends', 'coffee', 'trophy']))) };
 
 L.intro = { use: 'Who is speaking, or what a thing is', is: slide('intro', { d: 'h', a: 'c', p: [0, 160], g: 100 },
@@ -85,7 +85,7 @@ L.agenda = { use: 'Plan for the session', is: slide('agenda', { d: 'h', p: [0, 1
 L.hook = { use: 'A question or surprise near the start', is: slide('hook', { a: 'c', p: [150, 160, 0, 160], g: 90 },
   heading({ a: 'c' }, H('Where does lunch come from?', 140, mid), SUB('We searched. The answer was 1,400 miles away.', mid)),
   col('Search', 12, { w: 1100, r: 24, bg: 'canvas', l: 'edge', lw: 1.5, fx: 'win', p: [26, 20, 20, 20] },
-    row('Query', 18, { fw: 1, p: [0, 16, 14, 16] }, I('Search', 'search', 38), T('#query', 'where is our lettuce grown', 30, { fw: 1, m: 1 })), line(),
+    row('#query', 18, { fw: 1, p: [0, 16, 14, 16] }, I('Search', 'search', 38), T('#text', 'where is our lettuce grown', 30, { fw: 1, m: 1 })), line(),
     col('#results', 4, { fw: 1 }, [['globe', 'Salad bar supplier', 'Shipped over five days'], ['home', 'The roof upstairs', 'Empty since 2011'], ['plant', 'Seeds in the office drawer', 'Nobody knows why']].map(([i, a, b], k) =>
       row('result', 18, { fw: 1, p: [13, 16], r: 12, bg: k ? undefined : 'hover' }, I('#icon', i, 44), col('Text', 2, { fw: 1 }, T('#text', a, 25, { b: 1, ls: -1, fw: 1, m: 1 }), T('#note', b, 19, { q: 'soft', fw: 1, m: 1 }))))))) };
 
@@ -205,7 +205,7 @@ L.event = { use: 'Invite people to something', is: slide('event', { p: [110, 160
   heading({}, H('Come plant with us'), SUB('No experience, no tools, no problem')),
   row('Cards', 40, { fw: 1, fh: 1, a: 's' },
     row('Invite', 48, { fw: 1, fh: 1, r: 28, bg: 'canvas', l: 'line', lw: 2, fx: 'card', p: 44, a: 's' },
-      col('Left', 28, { w: 330 }, F('#fill:paint', { d: 'v', w: 330, h: 330, r: 18, gs: 'mint', a: 'c', j: 'c', clip: 1 }, I('#icon', 'plant', 210)), col('Host', 4, { fw: 1 }, T('Hosted by', 'Hosted by', 20, { q: 'mute' }), T('#host', 'Rooftop Garden Club', 24, { b: 1, ls: -1, fw: 1, m: 2 }))),
+      col('Left', 28, { w: 330 }, F('#fill:paint', { d: 'v', w: 330, h: 330, r: 18, gs: 'mint', a: 'c', j: 'c', clip: 1 }, I('#icon', 'plant', 210)), col('#host', 4, { fw: 1 }, T('Hosted by', 'Hosted by', 20, { q: 'mute' }), T('#text', 'Rooftop Garden Club', 24, { b: 1, ls: -1, fw: 1, m: 2 }))),
       col('Right', 0, { fw: 1, fh: 1, j: 'b' }, T('#title', 'Planting Saturday', 60, { b: 1, ls: -4, lh: 105, fw: 1, m: 2 }),
         col('#facts', 22, { fw: 1 }, [['calendar-day', 'Saturday, March 14', '10:00 to 13:00'], ['map-pin', 'Library roof', 'Take the stairs on the left']].map(([i, a, b]) => row('fact', 20, { fw: 1 }, I('#icon', i, 68, { r: 14, bg: 'card', k: .66 }), col('Text', 2, { fw: 1 }, T('#text', a, 28, { b: 1, ls: -1, fw: 1, m: 1 }), T('#note', b, 22, { q: 'soft', fw: 1, m: 1 }))))),
         col('Join', 18, { fw: 1, r: 18, bg: 'bar', p: 24 }, T('#text', 'Free. Bring a water bottle.', 24, { q: 'text', fw: 1, m: 2 }), row('#button', 0, { fw: 1, p: [13, 24], r: 12, bg: 'dark', j: 'c' }, T('#text', 'Save my spot', 22, { b: 1, q: 'canvas' }))))),
