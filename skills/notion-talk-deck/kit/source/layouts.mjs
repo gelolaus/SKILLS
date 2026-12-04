@@ -268,4 +268,12 @@ L.messages = { use: 'Tell the story as a chat', is: slide('messages', { d: 'h', 
       return k % 2 ? row('message', 0, { fw: 1, j: 'e' }, say) : row('message', 20, { fw: 1, a: 'e' }, sticker('#icon', i, 100), say);
     })))) };
 
+const wave = x => 625 - 115 * Math.cos((x - 220) / 370 * Math.PI);
+const trail = () => { const a = []; let x = 4, y = wave(4), far = 0; for (let s = 5; s < 1920; s++) { const z = wave(s); far += Math.hypot(s - x, z - y); x = s; y = z; if (far > 26) { a.push([s, z]); far = 0; } } return a; };
+L.path = { use: 'A journey with three to five stops', is: slide('path', { p: [90, 140, 0, 140] },
+  F('Trail', { x: 0, y: 0, w: 1920, h: 1080 }, trail().map(([x, y]) => R('Dot', { x: x - 5, y: Math.round(y) - 5, w: 10, h: 10, r: 5, bg: 'ink' }))),
+  heading({}, H('From a locked door to lunch'), SUB('Six months, five stops')),
+  F('#stops', { x: 0, y: 0, w: 1920, h: 1080 }, [['key', 'yellow', 'January', 'We got the key'], ['package', 'blue', 'March', 'First bed built'], ['rain', 'purple', 'April', 'Everything flooded'], ['groups', 'green', 'May', 'Neighbors came'], ['fork-and-knife', 'pink', 'June', 'Lunch for forty']].map(([i, c, a, b], k) =>
+    col('stop', 0, { x: 220 + k * 370 - 175, y: Math.round(wave(220 + k * 370)) - 135, w: 350, a: 'c' }, disc('#icon', i, 270, c, k % 2 ? 6 : -6, { k: .74 }), R('Gap', { w: 1, h: 20 }), T('#label', a, 27, { q: 'soft', fw: 1, m: 1, ...mid }), T('#text', b, 37, { b: 1, ls: -2, lh: 115, fw: 1, m: 2, ...mid }))))) };
+
 export const LAYOUTS = L;

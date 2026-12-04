@@ -258,3 +258,11 @@ Tell the story as a chat. Colors you can change: `fill`.
 ```js
 { layout: 'messages', headline: 'How it really started', sub: 'The actual group chat', messages: [{ icon: 'friends', text: 'Tomatoes on the roof?' }, 'We have a roof?'] }
 ```
+
+### path
+
+A journey with three to five stops.
+
+```js
+{ layout: 'path', headline: 'From a locked door to lunch', sub: 'Six months, five stops', stops: [{ icon: 'key', label: 'January', text: 'We got the key' }, { icon: 'package', label: 'March', text: 'First bed built' }] }
+```
