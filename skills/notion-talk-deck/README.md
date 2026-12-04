@@ -32,13 +32,20 @@ Then ask for a deck.
 
 Do you have the Notion Community toolkit in Figma? Duplicate it and send your agent the link to the copy. The skill finds the toolkit by itself, then uses the official icons, the community logo and the event posters. Without it, you get the same layouts with the skill's own icons.
 
+## Icons
+
+The skill comes with 275 icons. If your topic needs one that isn't here, your agent draws it in the same style.
+
+![All 275 icons on one sheet](assets/icons.jpg)
+
 ## What's inside
 
 | Folder | What it holds |
 | ------ | ------------- |
 | `SKILL.md` | The steps your agent follows |
-| `kit/` | 27 slide layouts, 51 icons, and the scripts that build them in Figma |
-| `references/` | Layout list, story tips, Figma setup, toolkit guide, speaker notes |
+| `kit/` | 27 slide layouts, and the scripts that build them in Figma |
+| `icons/` | 275 icons as SVG files |
+| `references/` | Layout list, icon list, story tips, Figma setup, toolkit guide, speaker notes |
 | `assets/video-kit/` | Optional: make a demo that looks like a screen recording |
 
 To change a layout, color or icon, edit the files in `kit/source/`, run `node kit/source/build.mjs`, then install the kit again in a new Figma file.
