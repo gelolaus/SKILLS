@@ -10,7 +10,8 @@ for (const [group, names] of Object.entries(GROUPS)) for (const n of names) fs.w
 const ENGINE = `async (SLIDES, THEME) => {\n${fs.readFileSync(new URL('./engine.js', import.meta.url), 'utf8').replace(/^\/\/.*\n/, '')}}`;
 const spec = JSON.stringify({ engine: ENGINE, icons: ICONS, colors: COLORS, gradients: GRADIENTS, layouts: Object.fromEntries(Object.entries(LAYOUTS).map(([k, v]) => [k, v.is])) });
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const text = spec.match(/[^]{1,8000}/g).map((s, i) => `<text id="spec-${i}" xml:space="preserve" x="0" y="${10 + i * 10}" font-size="2" fill="#000">${esc(s)}</text>`);
+// Figma trims and collapses spaces in imported text, so the pack holds none: every space is written as \u0020, which JSON reads back as a space.
+const text = spec.replace(/ /g, "\\u0020").match(/[^]{1,8000}/g).map((s, i) => `<text id="spec-${i}" xml:space="preserve" x="0" y="${10 + i * 10}" font-size="2" fill="#000">${esc(s)}</text>`);
 
 fs.writeFileSync(new URL('../deck-kit.svg', import.meta.url),
   `<svg width="960" height="200" viewBox="0 0 960 200" xmlns="http://www.w3.org/2000/svg">\n${text.join('\n')}\n</svg>\n`);
