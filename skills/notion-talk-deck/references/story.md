@@ -23,11 +23,11 @@ Starting points. Swap layouts to fit the content.
 | ---- | ------ | ----- |
 | Lightning talk, 5 min | 6 to 8 | cover, hook, lesson, lesson, statement, links, thanks |
 | Talk, 15 min | 10 to 14 | cover, intro, hook, timeline, lesson ×3 with a photos or table slide between, numbers, statement, links, thanks |
-| Talk, 30 min | 20 to 24 | The 15 minute talk, plus agenda, section breaks, a screen or video demo and an event invite |
-| Workshop | 15 to 25 | cover, agenda, home, then steps, screen and prompt for each exercise, offer, thanks |
+| Talk, 30 min | 20 to 24 | The 15 minute talk, plus agenda, section breaks, a screen or video demo, an event invite, recap and ask |
+| Workshop | 15 to 25 | cover, agenda, home, then steps, screen and prompt for each exercise, break halfway, recap, offer, thanks |
 | Pitch | 8 to 12 | cover, hook, compare, diagram, screen, numbers, chart, board, offer, thanks |
 | Class report | 8 to 12 | cover, agenda, hook, diagram, chart, table, quote, lesson, thanks |
-| Event or club intro | 6 to 10 | cover, photos, cards, numbers, event, links, thanks |
+| Event or club intro | 6 to 10 | cover, polaroids, bento, team, week, ticket, thanks |
 
 ## Bold slides
 
