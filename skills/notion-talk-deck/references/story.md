@@ -12,6 +12,7 @@ Ask only for what is missing, in one short message. Offer a default so the user 
 | Event, date, place, speaker names | Leave them off the slides |
 | Links for QR codes, exactly as they should open | Leave the code out |
 | Photos, screenshots, logos | Gray photo boxes, or a layout without photos |
+| A color for the deck, such as a brand color | No theme: the usual mix of colors |
 
 If the user gives only a topic, draft the whole story first and let them react to it.
 
