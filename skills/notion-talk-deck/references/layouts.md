@@ -330,3 +330,11 @@ Where two things meet. Colors you can change: `color1`, `color2`.
 ```js
 { layout: 'venn', headline: 'Why it works', left: { text: 'Free food', note: 'Everybody likes lunch' }, right: { text: 'New friends', note: 'Nobody likes mixers' }, middle: { icon: 'plant', text: 'The garden' } }
 ```
+
+### matrix
+
+Sort four things by two questions. Colors you can change: `fill`.
+
+```js
+{ layout: 'matrix', headline: 'What to do first', sub: 'Start top left. Skip bottom right.', left: 'Easy', right: 'Hard', top: 'Worth a lot', bottom: 'Worth a little', boxes: [{ icon: 'flash', text: 'Do it now', note: 'Fix the hose' }, { icon: 'calendar-day', text: 'Plan it', note: 'Build a shed' }] }
+```

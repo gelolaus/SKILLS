@@ -322,4 +322,11 @@ L.venn = { use: 'Where two things meet', is: slide('venn', { a: 'c', p: [70, 160
   half('#left', 400, 'Free food', 'Everybody likes lunch'), half('#right', 1170, 'New friends', 'Nobody likes mixers'),
   col('#middle', 14, { x: 840, y: 480, w: 240, a: 'c' }, sticker('#icon', 'plant', 230, -6), T('#text', 'The garden', 40, { b: 1, ls: -2, lh: 105, fw: 1, m: 2, ...mid }))) };
 
+const axis = (n, s, x, y, o) => row('Axis', 0, { x, y, w: 494, h: 44, j: 'c', ...o }, T(n, s, 30, { b: 1, ls: -1 }));
+L.matrix = { use: 'Sort four things by two questions', is: slide('matrix', { d: 'h', p: [0, 80, 0, 130], g: 110, a: 'c' },
+  heading({ g: 32 }, H('What to do first', 124, { m: 4 }), SUB('Start top left. Skip bottom right.', { m: 4 })),
+  F('Grid', { w: 1080, h: 980 }, axis('#left', 'Easy', 70, 4), axis('#right', 'Hard', 586, 4), axis('#top', 'Worth a lot', -226, 260, { rot: -90 }), axis('#bottom', 'Worth a little', -226, 722, { rot: -90 }),
+    F('#boxes', { x: 70, y: 60, d: 'h', wrap: 1, w: 1010, g: 22 }, [['flash', 'Do it now', 'Fix the hose', 'green'], ['calendar-day', 'Plan it', 'Build a shed', 'blue'], ['coffee', 'If there is time', 'Paint the signs', 'yellow'], ['trash', 'Forget it', 'A koi pond', 'card']].map(([i, a, b, c]) =>
+      F('box', { w: 494, h: 440 }, F('#fill:paint', { x: 0, y: 0, d: 'v', w: 494, h: 440, r: 40, bg: c, p: 40, j: 'b', clip: 1 }, sticker('#icon', i, 250, 8, { bx: 16, y: 16 }), R('Gap', { w: 1, h: 1 }), col('Text', 4, { fw: 1 }, T('#text', a, 50, { b: 1, ls: -3, lh: 108, fw: 1, m: 2 }), T('#note', b, 31, { fw: 1, m: 2 }))))))) ) };
+
 export const LAYOUTS = L;
