@@ -58,7 +58,7 @@ const L = {};
 L.cover = { use: 'Opening slide', is: slide('cover', { p: [46, 60, 0, 60], g: 38, a: 'c' },
   row('Top bar', 0, { fw: 1, h: 46 },
     row('Left', 0, { fw: 1 }, T('#event', 'Spring Student Summit', 24, { q: 'soft' })),
-    T('#host', 'Rooftop Garden Club', 26, { b: 1, ls: -1.5 }),
+    row('#host', 12, {}, I('#icon', 'plant', 40), T('#text', 'Rooftop Garden Club', 26, { b: 1, ls: -1.5 })),
     row('Right', 0, { fw: 1, j: 'e' }, row('#date', 0, { p: [10, 22], r: 30, bg: 'pill' }, T('#text', 'March 14', 22, { q: 'soft' })))),
   heading({ a: 'c', w: 1500, fw: 0 }, H('We grew lunch for 200 people on a roof', 116, mid), SUB('What a student club learned in its first season', mid)),
   pills(['Start with one bed', 'plant'], ['Bring a friend', 'friends']),
@@ -82,7 +82,7 @@ L.agenda = { use: 'Plan for the session', is: slide('agenda', { d: 'h', p: [0, 1
     col('#items', 6, { fw: 1, bg: 'canvas', r: 20, p: 24, fx: 'win' }, [['Pick a spot', 'Sun, water and a landlord', '10:00', 'map-pin'], ['Build one bed', 'Wood, screws and soil', '10:15', 'package'], ['Keep it alive', 'A watering rota that works', '10:30', 'calendar-day'], ['Questions', 'Ask anything', '10:45', 'chat']].map(([a, b, c, i]) =>
       row('item', 20, { fw: 1, p: [16, 18], r: 12 }, I('#icon', i, 56), col('Text', 2, { fw: 1 }, T('#text', a, 29, { b: 1, ls: -1.5, fw: 1, m: 1 }), T('#note', b, 21, { q: 'soft', fw: 1, m: 1 })), T('#time', c, 21, { q: 'mute' })))))) };
 
-L.hook = { use: 'A question or surprise near the start', is: slide('hook', { a: 'c', p: [150, 160, 0, 160], g: 90 },
+L.hook = { use: 'A question or surprise near the start', is: slide('hook', { a: 'c', j: 'c', p: [60, 160], g: 80 },
   heading({ a: 'c' }, H('Where does lunch come from?', 140, mid), SUB('We searched. The answer was 1,400 miles away.', mid)),
   col('Search', 12, { w: 1100, r: 24, bg: 'canvas', l: 'edge', lw: 1.5, fx: 'win', p: [26, 20, 20, 20] },
     row('#query', 18, { fw: 1, p: [0, 16, 14, 16] }, I('Search', 'search', 38), T('#text', 'where is our lettuce grown', 30, { fw: 1, m: 1 })), line(),
@@ -138,7 +138,7 @@ L.cards = { use: 'Two to four groups, each with a short list', is: slide('cards'
 L.photos = { use: 'One to three photos side by side', is: slide('photos', { p: [110, 160, 90, 160] },
   heading({}, H('The first Saturday'), SUB('Eleven people, four shovels')),
   row('#photos', 32, { fw: 1, fh: 1, a: 's' }, ['Moving soil', 'First bed', 'Lunch break'].map(s =>
-    col('photo', 18, { fw: 1, fh: 1 }, photo({ fh: 1 }), T('#text', s, 28, { b: 1, ls: -1.5, fw: 1, m: 2 }), T('#note', 'March 14', 22, { q: 'soft', fw: 1, m: 1 }))))) };
+    col('photo', 18, { fw: 1, fh: 1 }, photo({ fh: 1 }), col('Caption', 4, { fw: 1, h: 74 }, T('#text', s, 28, { b: 1, ls: -1.5, fw: 1, m: 1 }), T('#note', 'March 14', 22, { q: 'soft', fw: 1, m: 1 })))))) };
 
 L.gallery = { use: 'Four to six photos', is: slide('gallery', { p: [90, 160, 60, 160], g: 46, a: 'c' },
   heading({ a: 'c' }, H('A season in six photos', 96, mid), SUB('March to August', mid)),
@@ -177,7 +177,7 @@ L.orbit = { use: 'One thing that connects to many', is: slide('orbit', { a: 'c',
   row('#columns', 60, { fw: 1, a: 's' }, [['Plans', 'Who waters, plants and cooks this week.'], ['Guides', 'How to do each job without asking.'], ['People', 'Who to call when the hose breaks.']].map(([a, b]) => col('column', 10, { fw: 1 }, T('#title', a, 28, { b: 1, ls: -1.5 }), T('#text', b, 26, { q: 'soft', lh: 140, fw: 1, m: 3 }))))) };
 
 L.timeline = { use: 'Two to four dates in order', is: slide('timeline', { p: [110, 240, 60, 240], g: 50 },
-  I('#icon', 'hourglass', 230, { bx: 230, y: 84 }),
+  I('#icon', 'hourglass', 168, { bx: 240, y: 72 }),
   heading({ w: 1120, fw: 0 }, H('How it happened'), SUB('Six months from idea to lunch')),
   col('#events', 0, { fw: 1 }, [['January', 'We asked for the key', 'It took three emails and one cake.'], ['March', 'First bed', 'Eleven people came. Two stayed for dinner.'], ['June', 'First lunch', 'Forty salads, gone in ten minutes.']].map(([d, a, b]) =>
     row('event', 0, { fw: 1, a: 's', p: [40, 0], lt: 1 }, T('#date', d, 30, { q: 'mute', w: 460 }), col('Text', 8, { fw: 1 }, T('#title', a, 42, { b: 1, ls: -2.5, fw: 1, m: 1 }), T('#text', b, 29, { q: 'soft', lh: 140, fw: 1, m: 2 })))))) };
@@ -185,13 +185,13 @@ L.timeline = { use: 'Two to four dates in order', is: slide('timeline', { p: [11
 L.diagram = { use: 'Inputs, one hub, one result', is: slide('diagram', { p: [110, 160, 90, 160], g: 44 },
   R('Links', { x: 0, y: 0, w: 1920, h: 1080 }),
   heading({}, H('Everything lands in one place')),
-  row('Flow', 120, { fw: 1, fh: 1 },
-    col('#from', 20, { w: 430 }, [['mail', 'Emails', 'From the city'], ['chat', 'Messages', 'From volunteers'], ['camera', 'Photos', 'From Saturdays'], ['money-bag', 'Receipts', 'From the hardware store']].map(([i, a, b]) =>
-      row('source', 16, { fw: 1, h: 100, p: [0, 22], r: 18, bg: 'card' }, I('#icon', i, 56), col('Text', 2, { fw: 1 }, T('#text', a, 26, { b: 1, ls: -1, fw: 1, m: 1 }), T('#note', b, 19, { q: 'soft', fw: 1, m: 1 }))))),
-    I('#hub', 'plant', 150, { r: 75, bg: 'canvas', k: .64, l: 'ink', lw: 3 }),
+  row('Flow', 110, { fw: 1, fh: 1 },
+    col('#from', 22, { w: 480 }, [['mail', 'Emails', 'From the city'], ['chat', 'Messages', 'From volunteers'], ['camera', 'Photos', 'From Saturdays'], ['money-bag', 'Receipts', 'From the hardware store']].map(([i, a, b]) =>
+      row('source', 20, { fw: 1, h: 126, p: [0, 28], r: 22, bg: 'card' }, I('#icon', i, 68), col('Text', 4, { fw: 1 }, T('#text', a, 31, { b: 1, ls: -1.5, fw: 1, m: 1 }), T('#note', b, 23, { q: 'soft', fw: 1, m: 1 }))))),
+    I('#hub', 'plant', 170, { r: 85, bg: 'canvas', k: .64, l: 'ink', lw: 3 }),
     col('#to', 0, { fw: 1, r: 22, bg: 'canvas', l: 'edge', lw: 1.5, fx: 'win', clip: 1 }, bar('Garden HQ'), col('Result', 26, { fw: 1, p: [36, 40, 40, 40] },
-      row('Title', 16, { fw: 1 }, I('#icon', 'plant', 56), T('#title', 'Garden HQ', 40, { b: 1, ls: -2.5, fw: 1, m: 1 })),
-      col('#items', 14, { fw: 1 }, [['checkbox', 'Jobs for this week'], ['calendar-day', 'Dates everyone can see'], ['book', 'Answers to old questions']].map(([i, s]) => row('item', 14, { fw: 1, p: [14, 16], r: 12, bg: 'side' }, I('#icon', i, 36), T('#text', s, 25, { q: 'text', fw: 1, m: 1 })))))))) };
+      row('Title', 16, { fw: 1 }, I('#icon', 'plant', 68), T('#title', 'Garden HQ', 46, { b: 1, ls: -2.5, fw: 1, m: 1 })),
+      col('#items', 14, { fw: 1 }, [['checkbox', 'Jobs for this week'], ['calendar-day', 'Dates everyone can see'], ['book', 'Answers to old questions']].map(([i, s]) => row('item', 16, { fw: 1, p: [18, 18], r: 12, bg: 'side' }, I('#icon', i, 42), T('#text', s, 29, { q: 'text', fw: 1, m: 1 })))))))) };
 
 L.prompt = { use: 'A prompt people can copy, with a QR code', is: slide('prompt', { p: [110, 160, 90, 160] },
   heading({}, H('Steal this prompt'), SUB('Paste it into any AI chat')),
