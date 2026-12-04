@@ -223,7 +223,7 @@ L.offer = { use: 'What people get, and how', is: slide('offer', { a: 'c', p: [10
     col('#code', 22, { a: 'c', w: 380 }, qr(380), T('#note', 'example.com/kit', 24, { q: 'soft', fw: 1, m: 1, ...mid })))) };
 
 L.quote = { use: 'Words from a real person', is: slide('quote', { a: 'c', j: 'c', p: [0, 240] },
-  disc('#icon1', 'chat', 400, 'blue', -10, { x: -80, by: -80 }), disc('#icon2', 'heart-outline', 400, 'pink', 12, { bx: -80, y: -80 }),
+  disc('#icon1', 'chat', 400, 'blue', -10, { x: -80, by: -80 }), disc('#icon2', 'heart', 400, 'pink', 12, { bx: -80, y: -80 }),
   heading({ a: 'c', g: 48 }, T('#quote', 'I came for the free lettuce. I stayed because somebody remembered my name.', 88, { b: 1, ls: -3.5, lh: 112, fw: 1, m: 5, ...mid }),
     row('Person', 18, {}, R('#photo:photo', { w: 72, h: 72, r: 36, bg: 'card' }), col('Text', 2, {}, T('#name', 'Priya', 28, { b: 1, ls: -1.5 }), T('#role', 'Volunteer since May', 23, { q: 'soft' }))))) };
 
@@ -232,7 +232,7 @@ L.screen = { use: 'A screenshot or video, shown large', is: slide('screen', { a:
   stage('stone', { w: 1600, p: [44, 60, 0, 60] }, col('Window', 0, { fw: 1, fh: 1, bg: 'canvas', r: [16, 16, 0, 0], l: 'edge', lw: 1.5, fx: 'win', clip: 1 }, bar('example.com'), photo({ fh: 1, r: 0 })))) };
 
 L.thanks = { use: 'Closing slide', is: slide('thanks', { p: [200, 160, 80, 160], j: 'b' },
-  disc('#art', 'heart-outline', 600, 'yellow', 12, { bx: -90, y: -110 }),
+  disc('#art', 'heart', 600, 'yellow', 12, { bx: -90, y: -110 }),
   heading({ g: 40, w: 1250, fw: 0 }, H('Thank you', 190), SUB('Questions? I am here until lunch.'), pills(['Join on Saturday', 'plant'], ['Read the guide', 'book'])),
   col('Footer', 34, { fw: 1 }, line(), row('Row', 40, { fw: 1, a: 'e' }, T('#name', 'Sam Rivera', 44, { b: 1, ls: -3, w: 560 }),
     row('#contacts', 40, { fw: 1, a: 's' }, [['Email', 'sam@example.com'], ['Site', 'example.com/sam'], ['Club', 'Rooftop Garden']].map(([a, b]) => col('contact', 6, { fw: 1 }, T('#label', a, 20, { q: 'mute' }), T('#text', b, 26, { fw: 1, m: 1 }))))))) };

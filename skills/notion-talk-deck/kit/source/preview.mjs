@@ -2,7 +2,7 @@
 // node preview.mjs out.html [layout ...]   Figma stays the source of truth: spacing can differ by a pixel or two.
 import fs from 'fs';
 import { LAYOUTS } from './layouts.mjs';
-import { ICONS } from './icons.mjs';
+import { ICONS, ink } from './icons.mjs';
 import { COLORS, GRADIENTS } from './tokens.mjs';
 
 const [out, ...only] = process.argv.slice(2);
@@ -10,7 +10,7 @@ const FX = { win: '0 24px 60px #00000024', card: '0 12px 40px #0000000f', float:
 const ease = { c: 'center', e: 'flex-end', s: 'flex-start', b: 'space-between' };
 const px = v => (Array.isArray(v) ? v : [v]).map(x => x + 'px').join(' ');
 const paint = s => s.gs === 'strip' ? 'linear-gradient(90deg,#8fbadb,#edbdb2 55%,#fadbc7)' : s.gs ? `linear-gradient(115deg,${GRADIENTS[s.gs]})` : s.bg && COLORS[s.bg];
-const icon = n => `<svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[n].split(';').map(d => `<path d="${d}"${d.endsWith('Z') ? ' fill="#fff"' : ''}/>`).join('')}</svg>`;
+const icon = n => `<svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" stroke-linecap="round" stroke-linejoin="round" style="overflow:visible">${ink(ICONS[n])}</svg>`;
 
 const draw = (s, dir) => {
   const c = [], set = (k, v) => v !== undefined && v !== false && c.push(k + ':' + v);

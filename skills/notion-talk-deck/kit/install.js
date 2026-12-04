@@ -1,7 +1,62 @@
 // Run in Figma (use_figma) after deck-kit.svg is in the file. Draws the "Deck Kit" page: colors, gradients,
 // icons and one master per layout. Safe to run again: it skips what exists and continues where it stopped.
+// Missing an icon? Draw it here and run this again. references/icons.md shows how. Example: { kite: 'p 32 6 50 26 32 48 14 26;c 32 48 26 54 34 60' }
+const ICONS = {};
+
+// Turns a short list of shapes into a hand-inked icon.
+const ink = src => {
+  let seed = [...src].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 2147483647, 7) || 1;
+  const rnd = a => ((seed = seed * 16807 % 2147483647) / 2147483647 - .5) * 2 * a, num = v => +v.toFixed(1), mix = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+  const spin = (p, deg, c) => { const a = deg * Math.PI / 180, x = p[0] - c[0], y = p[1] - c[1]; return [c[0] + x * Math.cos(a) - y * Math.sin(a), c[1] + x * Math.sin(a) + y * Math.cos(a)]; };
+  const shapes = src.split(';').map(s => s.trim()).filter(Boolean).map(s => {
+    const [cmd, ...t] = s.split(/\s+/), k = cmd[0], size = +cmd.slice(1) || 0, flag = t.filter(x => /^[!~^-]$/.test(x)).join(''), turn = +(t.find(x => x[0] === '@') || '@0').slice(1);
+    const raw = t.filter(x => /^-?[\d.]+\*?$/.test(x)), v = raw.map(parseFloat), shut = 'opbr'.includes(k);
+    let P = [], round = k === 't' ? 0 : size;
+    if (k === 'o') { const [x, y, a, b = a] = v, o = rnd(.4); for (let i = 0; i < 8; i++) { const u = i * Math.PI / 4 + o, w = 1 + rnd(a > 5 ? .012 : 0); P.push([x + Math.cos(u) * a * w, y + Math.sin(u) * b * w]); } }
+    else if (k === 'r') { const [x, y, w, h, q = 0] = v; round = q; P = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]; }
+    else for (let i = 0; i < v.length; i += 2) P.push([v[i], v[i + 1]]);
+    const hard = P.map((_, i) => 'plr'.includes(k) || (k !== 'o' && raw[i * 2 + 1].endsWith('*')));
+    const box = P => [0, 1].flatMap(i => [Math.min(...P.map(p => p[i])), Math.max(...P.map(p => p[i]))]), [a, b, c, d] = box(P), mid = [(a + b) / 2, (c + d) / 2];
+    // A slight lean and shake, so nothing looks ruled.
+    const lean = P.length > 2 && !flag.includes('^') ? rnd(.8) : 0, shake = k !== 'o' && b - a + d - c > 14 ? .25 : 0;
+    P = P.map(p => spin([p[0] + rnd(shake), p[1] + rnd(shake)], turn + lean, mid));
+    const N = P.length, last = shut ? N : N - 1, seg = []; let from = P[0];
+    if (round) {
+      const cut = i => { const p = P[i % N], a = P[(i + N - 1) % N], b = P[(i + 1) % N], at = q => mix(p, q, Math.min(.5, round / Math.hypot(q[0] - p[0], q[1] - p[1]))); return [at(a), p, at(b)]; };
+      let cur = from = shut ? cut(0)[2] : P[0]; const go = q => { seg.push([mix(cur, q, 1 / 3), mix(cur, q, 2 / 3), q]); cur = q; };
+      for (let i = 1; i <= last; i++) { if (!shut && i === N - 1) { go(P[i]); break; } const [a, p, b] = cut(i); go(a); seg.push([mix(a, p, .56), mix(b, p, .56), b]); cur = b; }
+    } else for (let i = 0; i < last; i++) {
+      const j = (i + 1) % N, a = P[i], b = P[j], p = hard[i] || (!shut && !i) ? a : P[(i + N - 1) % N], q = hard[j] || (!shut && i === N - 2) ? b : P[(i + 2) % N], len = Math.hypot(b[0] - a[0], b[1] - a[1]) * .35;
+      const reach = (o, u, w) => { const l = Math.hypot(w[0] - u[0], w[1] - u[1]) || 1; return [o[0] + (w[0] - u[0]) / l * len, o[1] + (w[1] - u[1]) / l * len]; };
+      let c1 = reach(a, p, b), c2 = reach(b, q, a);
+      if (p === a && q === b) { const w = rnd(.018), bow = t => { const m = mix(a, b, t); return [m[0] + (b[1] - a[1]) * w, m[1] + (a[0] - b[0]) * w]; }; c1 = bow(1 / 3); c2 = bow(2 / 3); }
+      else if (p === a) c1 = mix(a, c2, .5); else if (q === b) c2 = mix(b, c1, .5);
+      seg.push([c1, c2, b]);
+    }
+    // A second pass of the pen, drifting to the lower right, makes the line swell like ink.
+    const [x0, x1, y0, y1] = box(P), w = x1 - x0, h = y1 - y0, swell = k === 't' || /[!^~]/.test(flag) ? 0 : Math.min(.95, (w + h) / 45);
+    const path = g => { const m = p => `${num(p[0] + (p[0] - x0) / (w || 1) * g * Math.min(1, w / 8))} ${num(p[1] + (p[1] - y0) / (h || 1) * g * Math.min(1, h / 8))}`; return `M${m(from)}C${seg.map(s => s.map(m).join(' ')).join(' ')}${shut ? 'Z' : ''}`; };
+    return { d: path(0) + (swell > .25 ? path(swell) : ''), shut, flag, tube: k === 't' && size };
+  });
+  const out = [], add = (d, look, join) => { const p = out[out.length - 1]; if (join && p && p.look === look) p.d += d; else out.push({ d, look }); };
+  const has = (p, f) => p.flag.includes(f), edge = shapes.filter(p => !has(p, '^')), open = p => !p.shut && has(p, '-');
+  for (const p of edge) if (!p.tube) add(p.d, `${open(p) ? '' : 'fill="#fff" '}stroke="#fff" stroke-width="8"`, true); else add(p.d, `stroke="#fff" stroke-width="${num(p.tube + 6)}"`, true);
+  for (const p of shapes) {
+    if (p.tube) { add(p.d, `stroke="#000" stroke-width="${p.tube}"`); if (!has(p, '!')) add(p.d, `stroke="#fff" stroke-width="${num(p.tube - 4.6)}"`); continue; }
+    const white = has(p, '^'), fill = p.shut && !has(p, '-') ? has(p, '!') ? '#000' : '#fff' : '';
+    add(p.d, `${fill && `fill="${fill}" `}stroke="${white ? '#fff' : '#000'}" stroke-width="${has(p, '~') ? 1.6 : white ? 2.2 : 2.1}"`, white || fill !== '#fff');
+  }
+  return out.map(p => `<path d="${p.d}" ${p.look}/>`).join('');
+};
+
 const t0 = Date.now(), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), C = a => ({ r: a[0], g: a[1], b: a[2] });
 let page = figma.root.children.find(p => p.name === 'Deck Kit'), sheet;
+const drawIcon = (box, name, src) => { const c = figma.createComponentFromNode(figma.createNodeFromSvg(`<svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">${ink(src)}</svg>`)); c.name = name; c.clipsContent = false; box.appendChild(c); };
+if (page && Object.keys(ICONS).length) {
+  await page.loadAsync(); const box = page.children.find(n => n.name === 'Icons'), taken = new Set(box.children.map(n => n.name)), skipped = Object.keys(ICONS).filter(n => taken.has(n));
+  for (const [n, src] of Object.entries(ICONS)) if (!taken.has(n)) drawIcon(box, n, src);
+  return { added: Object.keys(ICONS).filter(n => !taken.has(n)), skipped, iconsFrame: box.id };
+}
 for (const p of figma.root.children) { await p.loadAsync(); sheet = sheet || p.children.find(n => 'findOne' in n && n.findOne(x => x.name === 'spec-0')); }
 if (!sheet) return { error: 'deck-kit.svg is not in this file yet. Upload it, or drag it onto the canvas, then run this again.' };
 const spec = JSON.parse(sheet.findAll(n => /^spec-\d+$/.test(n.name)).sort((a, b) => a.name.slice(5) - b.name.slice(5)).map(n => n.characters).join(''));
@@ -42,12 +97,9 @@ const box = frame('Icons', -1600); let kit = [];
 if (!box.children.length) {
   for (const p of figma.root.children) if (p !== page) kit.push(...p.findAllWithCriteria({ types: ['COMPONENT'] }).filter(n => /[ _]darkmode$/i.test(n.name) || n.name === 'Community Logo'));
   if (kit.length < 20) kit = [];
-  for (const c of kit) { const i = c.createInstance(); box.appendChild(i); i.rescale(64 / Math.max(i.width, i.height)); i.name = c.name.toLowerCase().replace(/[ _]darkmode$/, '').replace('map-pin-alternate', 'map-pin').replace(/[ _]/g, '-'); }
+  for (const c of kit) { const i = c.createInstance(); box.appendChild(i); i.rescale(64 / Math.max(i.width, i.height)); i.name = c.name.replace(/[ _]darkmode$/i, '').replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase().replace(/[ _]/g, '-').replace(/-(alternate|outline)$/, '').replace('exclaimation-mark', 'exclamation'); }
   const have = new Set(box.children.map(n => n.name));
-  for (const [i, n] of spec.icons.entries()) if (!have.has(n)) {
-    const c = figma.createComponent(), g = sheet.findOne(x => x.name === n); c.name = n; c.resize(64, 64); c.fills = []; c.clipsContent = false; box.appendChild(c);
-    const x = g.x - (i % 12 * 80 + 8), y = g.y - (Math.floor(i / 12) * 80 + 8); c.appendChild(g); g.x = x; g.y = y;
-  }
+  for (const [n, src] of Object.entries({ ...spec.icons, ...ICONS })) if (!have.has(n)) drawIcon(box, n, src);
 }
 const icons = {}; for (const n of box.children) icons[n.name] = n.type === 'INSTANCE' ? await n.getMainComponentAsync() : n;
 
@@ -95,4 +147,4 @@ for (const [i, k] of names.entries()) if (!made.has('kit/' + k)) {
   const n = await draw(spec.layouts[k], page); n.name = 'kit/' + k; n.x = i % 3 * 2040; n.y = Math.floor(i / 3) * 1200;
 }
 sheet.remove();
-return { ready: true, layouts: names.length, toolkit: kit.length > 0, fonts: FF.body.family, icons: Object.keys(icons).join(' ') };
+return { ready: true, layouts: names.length, toolkit: kit.length > 0, fonts: FF.body.family, icons: Object.keys(icons).length, ...(kit.length && { official: kit.length }) };
