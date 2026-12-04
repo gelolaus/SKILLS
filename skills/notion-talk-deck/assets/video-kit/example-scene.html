@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Demo scene</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* A generic assistant chat window. Restyle it from a screenshot of the app you are showing. */
+#chat{left:120px;top:150px;width:900px;height:720px;background:#fff;color:#1f1f1e;display:flex;flex-direction:column}
+#chat .tb{background:#f3f2f0;border-bottom:1px solid #e6e4e0}
+.c-body{flex:1;padding:36px 48px;display:flex;flex-direction:column;gap:20px;overflow:hidden}
+.c-me{align-self:flex-end;background:#f0eee9;border-radius:18px;padding:14px 20px;font-size:20px;max-width:640px;line-height:1.4}
+.c-bot{display:flex;flex-direction:column;gap:14px;font-size:20px;line-height:1.5;max-width:700px}
+.c-tool{display:flex;align-items:center;gap:10px;border:1px solid #e3e1dc;border-radius:12px;padding:10px 14px;font-size:17px;color:#5f5e5b;width:fit-content}
+.c-comp{margin:0 48px 36px;border:1px solid #dcdad5;border-radius:24px;padding:18px 22px;font-size:20px;min-height:68px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.c-comp .ph{color:#9a9894}
+#notion{left:980px;top:260px;width:840px;height:620px}
+#end h1 span{display:block}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="ring"></div>
+
+  <!-- Assistant window -->
+  <div class="win" id="chat">
+    <div class="tb"><div class="tl"><i></i><i></i><i></i></div><div class="ttl">Assistant</div></div>
+    <div class="c-body">
+      <div class="c-me" id="cme"></div>
+      <div class="c-bot" id="cbot"><div class="c-tool" id="ctool"></div><div id="ctxt"></div></div>
+    </div>
+    <div class="c-comp" id="ccomp"></div>
+  </div>
+
+  <!-- Notion window -->
+  <div class="win nwin" id="notion">
+    <div class="tb"><div class="tl"><i></i><i></i><i></i></div><div id="ntabs"></div></div>
+    <div class="n-body">
+      <div id="nside"></div>
+      <div class="n-main">
+        <div id="ncrumbs"></div>
+        <div class="n-page">
+          <div class="n-title">Knowledge base</div>
+          <div class="n-desc">Everything the team and its agents agreed on.</div>
+          <table class="n-tbl">
+            <tr><th style="width:55%">Name</th><th>Type</th><th>Status</th></tr>
+            <tr><td class="nm">Launch checklist</td><td><span class="tag t-blue">Decision</span></td><td><span class="tag t-green">Current</span></td></tr>
+            <tr><td class="nm">Brand voice</td><td><span class="tag t-purple">Reference</span></td><td><span class="tag t-green">Current</span></td></tr>
+            <tr class="grow" id="newrow"><td class="nm">Pricing decision</td><td><span class="tag t-blue">Decision</span></td><td><span class="tag t-green">Current</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="end">
+    <h1><span>Your agents,</span><span>one shared brain.</span></h1>
+    <div class="pills"><div class="pill">${LOGO('assistant',38)}Assistant</div><div class="pill">${NOTION(38)}Notion</div></div>
+  </div>
+</div>
+
+<script>
+// 1. Who and what this scene shows. Edit these.
+window.CFG={person:'Alex',workspace:"Alex's Notion",teamspace:'Studio',logos:[]};
+</script>
+<script src="lib.js"></script>
+<script>
+// expand ${...} placeholders written in the static HTML above
+document.body.innerHTML=document.body.innerHTML.replace(/\$\{([^}]+)\}/g,(m,e)=>{try{return eval(e)}catch(x){return m}});
+$('stage').insertAdjacentHTML('beforeend',CURSOR_SVG);
+$('nside').outerHTML=notionSide('kb');
+$('ntabs').outerHTML=notionTabs('Knowledge base','','Home');
+$('ncrumbs').outerHTML=notionCrumbs(NI(NP.brain,NG,16,true)+'<span>Knowledge base</span>');
+
+// 2. The script. Change the text and every beat re-times itself.
+const MSG="Save today's pricing decision to the team knowledge base.";
+const REP="Done. I saved the pricing decision, so every teammate's assistant can find it.";
+const mT=typer(MSG,3,.04);
+
+// 3. The timeline. Each beat is computed from the one before it.
+const T={type:2.2}; T.send=typeEnd(mT,T.type)+.35; T.tool=T.send+.55; T.done=T.tool+1.5; T.rep=T.done+.3; T.repEnd=T.rep+REP.split(' ').length/14;
+T.nClick=T.repEnd+1.0; T.nRow=T.nClick+1.0; T.nOut=T.nRow+2.6; T.end=T.nOut+1.0; T.total=T.end+2.6;
+window.TOTAL=T.total;
+
+function render(t){
+ // which window is in front
+ const front=t<T.nClick?'chat':'notion';
+ ['chat','notion'].forEach(id=>{const w=$(id);w.style.zIndex=id===front?12:10;w.classList.toggle('inactive',id!==front);});
+ // chat
+ $('ccomp').innerHTML=(t<T.type||t>=T.send)?'<span class="ph">Message the assistant</span>':typed(MSG,mT,t,T.type)+caret(t);
+ $('cme').innerHTML=MSG;pop($('cme'),t,T.send);pop($('cbot'),t,T.tool);
+ $('ctool').innerHTML=`${NOTION(18)}${t<T.done?'Saving to Knowledge base…':'Saved to Knowledge base'}<span style="color:${t<T.done?'#9a9894':'#2f9e5e'}">${t<T.done?SPIN(t):CHECK}</span>`;
+ $('ctxt').innerHTML=stream(REP,t,T.rep,14);$('ctxt').style.display=t<T.rep?'none':'block';
+ // notion: the new row grows in, then fades its highlight
+ const g=at(t,T.nRow,T.nRow+.5,eoc);const nr=$('newrow');nr.style.setProperty('--g',g);nr.style.display=t<T.nRow?'none':'';
+ const hl=t<T.nRow?0:Math.min(at(t,T.nRow,T.nRow+.4),1-at(t,T.nOut-.6,T.nOut+.6));
+ nr.querySelectorAll('td').forEach(td=>td.style.background=`rgba(35,131,226,${(.12*hl).toFixed(3)})`);
+ // camera: slow, intentional moves between full frame and the window being talked about
+ const FULL=[0,0,1920,1080];
+ camera(t,[[0,FULL],[1.1,FULL],[1.9,[100,170,1000,563]],[T.tool+.2,[100,170,1000,563]],[T.rep+.2,[100,150,1000,563]],[T.repEnd+.2,[100,150,1000,563]],[T.nClick-.1,FULL],
+  [T.nClick+.4,FULL],[T.nRow-.2,[900,250,1000,563]],[T.nOut,[900,250,1000,563]],[T.nOut+.9,FULL]]);
+ // cursor: only click what the story needs
+ cursor(t,[[0,[1500,820]],[1.0,[1500,820]],[1.7,[560,800]],[T.send-.4,[566,804]],[T.send+.6,[900,520]],[T.repEnd,[900,520]],[T.nClick-.15,[1500,300]],[T.nClick+.4,[1500,300]],[T.nRow+.3,[1700,860]]],
+  [1.75,T.nClick],0.3,T.nOut);
+ // fade in, end card
+ $('stage').style.opacity=at(t,0,.6);
+ const e=at(t,T.end,T.end+.7);$('end').style.opacity=e;$('end').style.transform=`scale(${lerp(.985,1,e)})`;
+}
+
+// Sound cues for soundtrack.py: [time, kind]. Kinds: click, send, pop, ding, row, shimmer, tick, end. No key sounds on purpose.
+window.EVENTS=()=>{const E=[];
+ [1.75,T.nClick].forEach(x=>E.push([x,'click']));
+ E.push([T.send,'send']);
+ [T.send+.05,T.tool,T.rep].forEach(x=>E.push([x,'pop']));
+ E.push([T.done,'ding']);E.push([T.nRow,'row']);
+ return {events:E.sort((a,b)=>a[0]-b[0]),total:T.total};};
+render(0);
+</script>
+</body>
+</html>
