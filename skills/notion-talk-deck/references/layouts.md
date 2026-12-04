@@ -378,3 +378,11 @@ Questions from the room. Colors you can change: `fill`.
 ```js
 { layout: 'ask', questions: ['Do tomatoes like music?', 'How do I get a roof?'], icon: 'hand', headline: 'Ask me anything', sub: 'Easy ones first, please' }
 ```
+
+### news
+
+The future, as a front page. Colors you can change: `fill`, `color`.
+
+```js
+{ layout: 'news', date: 'June 14, 2030', price: 'Free, like the lettuce', paper: 'The Rooftop Times', headline: 'Every roof in town is now a garden', icon: 'office', sub: 'City hall planted the last one on Tuesday', text: 'It began with one locked door and a borrowed shovel. Four years later, nobody here has bought lettuce. The mayor says the soup is excellent.' }
+```

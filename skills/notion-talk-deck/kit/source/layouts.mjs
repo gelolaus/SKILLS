@@ -352,4 +352,11 @@ L.ask = { use: 'Questions from the room', is: bold('ask', { bg: 'blue', a: 'c', 
     row('question', 0, { x, y, p: [32, 44], r: k ? [60, 60, 60, 10] : [60, 60, 10, 60], bg: k ? 'ink' : 'canvas', fx: 'float', rot }, T('#text', s, 42, { b: 1, ls: -2, q: k ? 'canvas' : 'ink' })))),
   heading({ a: 'c', g: 10 }, sticker('#icon', 'hand', 250, -8), H('Ask me anything', 180, mid), SUB('Easy ones first, please', { q: 'ink', ...mid }))) };
 
+L.news = { use: 'The future, as a front page', is: bold('news', { bg: 'red', a: 'c' },
+  col('Paper', 26, { x: 220, y: 60, w: 1480, h: 1240, bg: 'canvas', fx: 'win', p: [44, 76], a: 'c', rot: -2.5 },
+    row('Top', 0, { fw: 1, j: 'b' }, T('#date', 'June 14, 2030', 24, { q: 'soft' }), T('#price', 'Free, like the lettuce', 24, { q: 'soft' })), T('#paper', 'The Rooftop Times', 96, { ff: 'serif', lh: 105, ls: -2, fw: 1, m: 1, ...mid }), R('Line', { fw: 1, h: 5, bg: 'ink' }),
+    H('Every roof in town is now a garden', 112, mid),
+    row('Story', 44, { fw: 1, a: 's' }, F('#color:paint', { d: 'v', w: 640, h: 470, bg: 'green', a: 'c', j: 'c', clip: 1 }, sticker('#icon', 'office', 400, 0)),
+      col('Text', 20, { fw: 1 }, T('#sub', 'City hall planted the last one on Tuesday', 46, { b: 1, ls: -2.5, lh: 112, fw: 1, m: 3 }), T('#text', 'It began with one locked door and a borrowed shovel. Four years later, nobody here has bought lettuce. The mayor says the soup is excellent.', 34, { ff: 'serif', lh: 145, q: 'text', fw: 1, m: 7 }))))) };
+
 export const LAYOUTS = L;
