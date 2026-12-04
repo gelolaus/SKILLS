@@ -315,4 +315,11 @@ L.notes = { use: 'Ideas, feedback or rules on sticky notes', is: bold('notes', {
   F('#notes', { x: 0, y: 0, w: 1920, h: 1080 }, [['More shade, please', 'Ana', 'yellow', 770, 105, -4], ['The soup was perfect', 'Leo', 'pink', 1140, 85, 3], ['Start at 11, not 10', 'Kai', 'blue', 1505, 115, -2], ['Can dogs come?', 'Biscuit', 'green', 750, 545, 3], ['I met my neighbor', 'Noor', 'orange', 1125, 570, -3], ['Louder music', 'Jo', 'purple', 1500, 540, 4]].map(([s, a, c, x, y, rot]) =>
     F('note', { x, y, w: 340, h: 370, rot }, F('#fill:paint', { x: 0, y: 0, d: 'v', w: 340, h: 370, r: [6, 6, 60, 6], bg: c, p: [36, 34], j: 'b', fx: 'float' }, T('#text', s, 48, { b: 1, ls: -3, lh: 108, fw: 1, m: 5 }), T('#name', a, 26, { fw: 1, m: 1 })))))) };
 
+const half = (n, x, a, b) => col(n, 14, { x, y: 540, w: 350, a: 'c' }, T('#text', a, 54, { b: 1, ls: -3, lh: 105, fw: 1, m: 2, ...mid }), T('#note', b, 28, { lh: 135, fw: 1, m: 4, ...mid }));
+L.venn = { use: 'Where two things meet', is: slide('venn', { a: 'c', p: [70, 160, 0, 160] },
+  heading({ a: 'c' }, H('Why it works', 112, mid)),
+  F('#color1:paint', { x: 330, y: 262, w: 770, h: 770, r: 385, bg: 'blue', op: .85 }), F('#color2:paint', { x: 820, y: 262, w: 770, h: 770, r: 385, bg: 'pink', op: .85 }),
+  half('#left', 400, 'Free food', 'Everybody likes lunch'), half('#right', 1170, 'New friends', 'Nobody likes mixers'),
+  col('#middle', 14, { x: 840, y: 480, w: 240, a: 'c' }, sticker('#icon', 'plant', 230, -6), T('#text', 'The garden', 40, { b: 1, ls: -2, lh: 105, fw: 1, m: 2, ...mid }))) };
+
 export const LAYOUTS = L;

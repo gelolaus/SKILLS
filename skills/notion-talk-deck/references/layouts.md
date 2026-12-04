@@ -322,3 +322,11 @@ Ideas, feedback or rules on sticky notes. Colors you can change: `fill`.
 ```js
 { layout: 'notes', headline: 'What people told us', sub: 'Sunday, after lunch', notes: [{ text: 'More shade, please', name: 'Ana' }, { text: 'The soup was perfect', name: 'Leo' }] }
 ```
+
+### venn
+
+Where two things meet. Colors you can change: `color1`, `color2`.
+
+```js
+{ layout: 'venn', headline: 'Why it works', left: { text: 'Free food', note: 'Everybody likes lunch' }, right: { text: 'New friends', note: 'Nobody likes mixers' }, middle: { icon: 'plant', text: 'The garden' } }
+```
