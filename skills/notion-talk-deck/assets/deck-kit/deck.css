@@ -66,3 +66,19 @@ html, body { height: 100%; background: #e9e9e7; font-family: var(--sans); color:
 }
 .pill--dark { background: var(--pill-dark); color: #fff; }
 .link { color: var(--link); }
+
+/* Presenter shell (deck.js wraps every .slide in a .frame) */
+.deck { display: flex; flex-direction: column; align-items: center; }
+body[data-mode="present"] .deck { height: 100vh; justify-content: center; }
+body[data-mode="present"] .frame { background: #fff; }
+body[data-mode="grid"] .deck { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 24px; padding: 24px; cursor: pointer; }
+.frame { position: relative; overflow: hidden; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12); }
+.frame > .slide { transform-origin: 0 0; }
+body[data-mode="grid"] .frame:hover { outline: 4px solid var(--notion-blue); }
+
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { background: #fff; }
+  .deck { display: block; height: auto; padding: 0; }
+  .frame { box-shadow: none; page-break-after: always; break-after: page; }
+}
